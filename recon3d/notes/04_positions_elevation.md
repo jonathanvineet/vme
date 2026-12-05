@@ -55,7 +55,7 @@ Total placed: 62 + 61 + 122 + 92 + 7 + 3 + 15 + 14 + 27 + 4 + 4 + 3 + 2 + 3 + 2 
 
 ## Open items
 1. **Lengths:** drawn outline lengths vs BBS (e.g. G 8987 drawn vs 8995 leg, E1 9019/9035). The outline stops short of rounded end caps → define "drawn bar length" exactly before the step-8 tally.
-2. **B1:** only 44 + 45 of 46 + 46 visible in elevation → find the hidden 2 (expected behind the corbel/anchors).
+2. ✅ **B1:** 46 + 46 from the even spacing; hidden in elevation at left Y 6628, 7220 and right Y 495 (step 7).
 3. **K and J exact paths** (Shape 8/9 leg order), D tie dimension B = 250 (the X width of the tie around the corbel).
-4. **C X positions** (7 @200) → read from Section 4 / M1 N12 chain (100 | 6×200 | 100?).
-5. Which face is the **mould face (MF)**: M1 Section 1 shows MF on the side opposite the corbel → expected Z = 200. Confirm in step 6.
+4. ✅ **C X positions:** 100 / 285 / … / 1210 @185 (R Section 4, step 7).
+5. ✅ Mould face = Z = 200 (confirmed in step 6 from the M1 PDF).

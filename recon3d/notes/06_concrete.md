@@ -32,9 +32,18 @@ Sources: M1 elevation (A-WALL + A-WALL-HDLN hidden lines), M1 Section 1, M2 Sect
 * M2 TYPICAL SHEAR KEY DETAIL = 10 | 110 | 10 × 10 | 55 | 10, 25 deep → bottom pockets ✅. The side pockets measured in M1/M2 are 150 × 80 → 130 × 57.
 * Insert positions to carry into step 7: dowel-tube X = 150, 355, 655, 955, 1160. These are the same X as I (355/655/955) and L (150/1160), so the projecting bars of the element below fit into these tubes.
 
-## Mould face
-**Not yet confirmed.** In M1 Section 1 the "MF" MTEXT sits at Z ≈ 124, inside the wall thickness, so its position alone doesn't say which face it refers to. Expected: MF = face Z = 200 (the flat face opposite the corbel; you can't cast a corbel face-down on a flat mould). To verify: look at the MF arrow/leader in the M1 PDF.
+## Mould face ✅
+M1 PDF Section 1 (`out/PW-GF-01/mf_846.png`): corbel + J crank on the left, erection-mark ▷ on the corbel side, **MF symbol on the opposite face → MF = Z = 200** (cast with the corbel face up; the corbel is formed on top).
+
+## Other angles checked on the residual (2026-12-05)
+* **The Weight Schedule is a single total** ("SECTION | 2.27 m³ | 5675.97 kg"), with no per-component breakdown.
+* **Corbel excluded?** (it's on S-BEAM, a separate Revit category) → residual −0.0164 m³; also tubes not voided → −0.0018 m³. Rejected: it needs a +0.0018 addition that nothing explains, and the corbel is cast as one piece (R sheet ties D and dowels J through it).
+* **Anchor blocks** draw only the exposed steel (heads 15–45 mm), with no recess shape → no measurable evidence.
+* **Twin walls** (same Revit type, weights differ by a few kg): PW-GF-10/12/14 (10181.31 / 10178.69 / 10183.99), 15/16/17, 28–30 vs 31. Diffing their M-sheet linework shows they differ by **15 mm-deep rectangular recesses in the MF face (Z 185 → 200)** at different positions. These recesses are **not drawn in the elevation** (10 vs 14 elevations are identical); they appear only where a section cuts them.
+  → PW-GF-01 could carry such a recess that no section cuts. 0.0023 m³ / 15 mm = 0.154 m² (≈ 300 × 513). **This is now the leading explanation, ahead of anchor recesses.** It can't be proven from PW-GF-01's sheets.
+  → Lesson for step 10: for every element, look for 15 mm MF-face recesses in the sections and expect volume gaps when none are cut.
+* Prismoidal vs √-frustum formula for the pockets: < 0.00002 m³ total, negligible.
 
 ## Open items
-1. **Residual 0.0023 m³.** Candidates: (a) recess formers of the 14 RR spread anchors (2 × RR-SA-5.0-240, 8 × 1.4-160, 4 × 2.5-200). ~0.00016 m³ each would explain it exactly; the anchor blocks in the DWG are 2D symbols without the recess shape. (b) The left side pocket at Y 8830 (present on the right, not drawn on the left: +0.00024 if it exists). **Test:** repeat this calculation on other elements and see if the residual scales with anchor count.
+1. Residual 0.0023 m³ (5.8 kg, 0.10 %): an uncut MF-face recess (most likely) or anchor recess formers. Recheck once the 3D model exists by testing other elements whose recesses are fully cut.
 2. Exact Z position and extents of the bottom pockets (assumed centred like the detail).
