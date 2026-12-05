@@ -17,8 +17,8 @@ tallies with the company's bar bending schedule (BBS)**.
 | 1 | **BBS arithmetic**: parse S-sheet tables, re-derive every number | qty×length, weights, table totals, per-dia summary, grand total | ✅ done, all 12 MF schedules pass (`01_bbs_arithmetic.md`) |
 | 2 | **Bar shapes and cut length**: how legs A–G map to bar length (bend allowance, rounding) | recomputed cut length == BBS bar length for every mark | ✅ straight + 90° bends (210/298); hooks/cranks → step 4 (`02_cut_length.md`) |
 | 3 | **R-sheet tags**: parse every tag `MARK -(qty)-Tdia@spacing`, link to BBS | every BBS mark is tagged; tag qty/dia == BBS | ✅ 15/15; tag qty = one SET (`03_tags.md`) |
-| 4 | **R-sheet geometry, elevation**: bars drawn on `S-RBAR`, per mark: count, length, spacing, start/end | count == qty, drawn length ≈ leg lengths, spacing == tag spacing | ⏳ verticals done, horizontals next (`04_positions_elevation.md`) |
-| 5 | **R-sheet geometry, sections**: depth of each layer in the thickness (cover, layer order) | cover == 30 mm (wall) / 25 mm (corbel) per the notes | |
+| 4 | **R-sheet geometry, elevation**: bars drawn on `S-RBAR`, per mark: count, length, spacing, start/end | count == qty, drawn length ≈ leg lengths, spacing == tag spacing | ✅ all 15 marks / 421 bars located (`04_positions_elevation.md`); 5 open items |
+| 5 | **R-sheet geometry, sections**: depth of each layer in the thickness (cover, layer order) | cover == 30 mm (wall) / 25 mm (corbel) per the notes | ✅ layer stack + Z frame (in `04_…`); cover 30 confirmed (A at 34, A1 at 166) |
 | 6 | **Concrete shape from M1/M2**: outline, corbels, notches, grooves, shear keys | volume == Weight Schedule (2.27 m³ / 5675.97 kg) | |
 | 7 | **Inserts and projecting bars from M2**: anchors, dowel tubes, U/projecting/dowel bars (N-refs) | counts == Insert/U-bar/Projecting/Dowel schedules; N-bars map onto BBS marks | |
 | 8 | **Assemble 3D**: every bar as a 3D polyline (centreline + diameter) | Σ length and Σ weight per mark == BBS; all bars inside the concrete with the right cover | |
