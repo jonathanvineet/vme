@@ -1,15 +1,16 @@
 """Step 9: self-contained 3D viewer (three.js) for one element.
 
-usage: python3 viewer.py <bbs.json> <out_dir> <title>
+usage: python3 viewer.py <element e.g. PW-GF-02> <bbs.json> <out_dir>
 reads <out_dir>/bars3d.json (step 8), writes <out_dir>/viewer.html
-Concrete, inserts and clashes use the same numbers as notes/06, 07, 08 (frame X across, Y up, Z thickness).
+Concrete, inserts and camera views come from el_<element>.py VIEWER (frame X across, Y up, Z thickness).
 """
+import importlib
 import json
 import math
+import os
 import sys
 
-sys.path.insert(0, __file__.rsplit("/", 1)[0])
-from build3d import TUBES_X  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 
 def simplify(pts, tol=0.05):
@@ -27,39 +28,34 @@ def simplify(pts, tol=0.05):
 
 
 def main():
-    bbs = json.load(open(sys.argv[1]))
-    out, title = sys.argv[2], sys.argv[3]
-    rows = {}
+    E = importlib.import_module("el_" + sys.argv[1].lower().replace("-", ""))
+    bbs = json.load(open(sys.argv[2]))
+    out, title = sys.argv[3], E.TITLE
+    rows, nbbs = {}, 0
     for t in bbs["tables"]:
         for r in t["rows"]:
             if "Schedule Mark" in r:
                 rows[r["Schedule Mark"]] = {k: v for k, v in r.items() if v not in ("0 mm",)}
+                nbbs += int(r["Quantity"])
     bars = json.load(open(f"{out}/bars3d.json"))
-    data = dict(
-        title=title,
-        rows=rows,
-        bars=[dict(m=b["mark"], d=b["dia"], L=b["L"], p=simplify(b["pts"])) for b in bars],
-        plan=[(40, 0), (1270, 0), (1270, 130), (1310, 140), (1310, 190), (1300, 200), (10, 200), (0, 190), (0, 140), (40, 130)],
-        corbel=[505, 805, 4405, 4655, -250, 0],
-        tubes=[dict(x=x, z=100, r=30, y0=25, y1=1060) for x in TUBES_X],
-        pockets_side=[(40, y) for y in (175, 598, 1198, 1798, 2398, 2998, 3598, 4198, 4798, 5398, 5998, 6598, 7198, 7798, 8398)]
-        + [(1270, y) for y in (175, 598, 1198, 1798, 2398, 2998, 3598, 4198, 4798, 5398, 5998, 6598, 7198, 7798, 8398, 8820)],
-        pockets_bot=[150, 355, 655, 955, 1160],
-        anchors=[dict(n="N1 RR-SA-5.0-240", x=x, y=9055, z=100, dir=[0, -1, 0], L=240) for x in (270.5, 1039.5)]
-        + [dict(n="N2 RR-SA-1.4-160", x=x, y=y, z=0, dir=[0, 0, 1], L=160) for x in (270, 1040) for y in (945, 3600, 5495, 8150)]
-        + [dict(n="N3 RR-SA-2.5-200", x=1270, y=y, z=105, dir=[-1, 0, 0], L=200) for y in (945, 3600, 5495, 8150)],
-        clashes=[dict(t="F x tube 355", p=[363.4, 36, 100]), dict(t="F x tube 955", p=[945.0, 36, 100])]
-        + [dict(t="B1 x tube 150", p=[150, y, 120]) for y in (120, 317, 514, 712, 909)]
-        + [dict(t="B1 x tube 1160", p=[1160, y, 120]) for y in (100, 298, 495, 693, 891)],
-    )
-    import os
-    if os.path.exists(f"{out}/clashes.json"):  # bar-to-bar clashes from clash.py, real ones only (> 3 mm)
+    V = E.VIEWER
+    clashes = []
+    for b in bars:  # one marker per bar whose surface enters a dowel tube (the element's own test, as in step 8)
+        hit = [p for p in b["pts"] if E.in_tube(p, b["dia"])]
+        if hit:
+            p = hit[len(hit) // 2]
+            clashes.append(dict(t=f"{b['mark']} x dowel tube", p=p))
+    if os.path.exists(f"{out}/clashes.json"):  # bar-to-bar / bar-to-anchor clashes from clash.py, real ones only (> 3 mm)
         for r in json.load(open(f"{out}/clashes.json")):
-            if r["overlap"] > 3:
-                data["clashes"].append(dict(t=f"{r['ma']} x {r['mb']} ({r['overlap']} mm)", p=r["at"]))
+            if r["overlap"] > 3 and r["ma"] != r["mb"]:  # same-mark pairs are laps modelled coincident (PW-GF-02 B), not clashes
+                clashes.append(dict(t=f"{r['ma']} x {r['mb']} ({r['overlap']} mm)", p=r["at"]))
+    data = dict(title=title, rows=rows, nbbs=nbbs, concrete=V["concrete"],
+                bars=[dict(m=b["mark"], d=b["dia"], L=b["L"], p=simplify(b["pts"])) for b in bars],
+                solids=V["solids"], lines=V["lines"], boxes=V["boxes"], discs=V["discs"], tubes=V["tubes"],
+                anchors=V["anchors"], plates=V["plates"], views=V["views"], clashes=clashes)
     html = TEMPLATE.replace("__DATA__", json.dumps(data, separators=(",", ":"))).replace("__TITLE__", title)
     open(f"{out}/viewer.html", "w").write(html)
-    print(f"wrote {out}/viewer.html ({len(html) / 1e6:.2f} MB, {len(data['bars'])} bars)")
+    print(f"wrote {out}/viewer.html ({len(html) / 1e6:.2f} MB, {len(data['bars'])} bars, {len(clashes)} clash markers)")
 
 
 TEMPLATE = r"""<!DOCTYPE html>
@@ -96,7 +92,7 @@ label{display:flex;align-items:center;gap:6px;margin-top:10px;color:var(--mute)}
   <div class="tot" id="tot"></div>
   <table id="tbl"><thead><tr><th>Mark</th><th>Bar</th><th>Qty</th><th>BBS L</th><th>3D L</th><th>kg</th></tr></thead><tbody></tbody></table>
   <div class="row"><button id="all">All</button><button id="none">None</button><button id="clash">Clashes</button></div>
-  <div class="row"><button data-v="iso" class="view">3D</button><button data-v="front" class="view">Elevation A</button><button data-v="side" class="view">Section 1</button><button data-v="top" class="view">Top</button><button data-v="corbel" class="view">Corbel</button><button data-v="bottom" class="view">Bottom</button><button data-v="edge" class="view">Edge close-up</button></div>
+  <div class="row" id="views"></div>
   <label>Concrete <input type="range" id="op" min="0" max="0.8" step="0.05" value="0.18"></label>
   <label><input type="checkbox" id="ins" checked> Anchors, tubes, pockets</label>
 </div>
@@ -109,10 +105,10 @@ const D=__DATA__;
 // Drawing frame (X right, Y up, Z away from the elevation viewer) is LEFT-handed; three.js is right-handed.
 // Flip Z once here so the model is not a mirror image. Displayed coordinates are flipped back (drawing frame).
 const F=z=>-z;
-D.bars.forEach(b=>b.p.forEach(q=>q[2]=F(q[2])));D.plan=D.plan.map(([x,z])=>[x,F(z)]);
-D.corbel=[D.corbel[0],D.corbel[1],D.corbel[2],D.corbel[3],F(D.corbel[5]),F(D.corbel[4])];
+D.bars.forEach(b=>b.p.forEach(q=>q[2]=F(q[2])));D.solids.forEach(s=>s.poly=s.poly.map(([x,z])=>[x,F(z)]));
+D.lines.forEach(l=>l.forEach(q=>q[2]=F(q[2])));D.boxes.forEach(b=>b.c[2]=F(b.c[2]));D.plates.forEach(b=>{b.z2=b.c[2];b.c[2]=F(b.c[2]);});D.discs.forEach(d=>{d.z2=d.z;d.z=F(d.z);});
 D.tubes.forEach(t=>t.z=F(t.z));D.anchors.forEach(a=>{a.z2=a.z;a.z=F(a.z);a.dir[2]=F(a.dir[2]);});D.clashes.forEach(c=>c.p[2]=F(c.p[2]));
-const COL={A:'#4e79a7',A1:'#76b7b2',B:'#59a14f',B1:'#8cd17d',C:'#b6992d',D:'#f28e2b',E:'#e15759',E1:'#ff9d9a',F:'#9c755f',G:'#7a4ea7',H:'#b07aa1',I:'#d37295',J:'#e8a33d',K:'#2f8f9d',L:'#c9c9c9'};
+const COL={C1:'#d4a6c8',C2:'#86bcb6',I1:'#f1ce63',A:'#4e79a7',A1:'#76b7b2',B:'#59a14f',B1:'#8cd17d',C:'#b6992d',D:'#f28e2b',E:'#e15759',E1:'#ff9d9a',F:'#9c755f',G:'#7a4ea7',H:'#b07aa1',I:'#d37295',J:'#e8a33d',K:'#2f8f9d',L:'#c9c9c9'};
 const UNIT=d=>Math.PI/4*(d/1000)**2*7860;
 const canvas=document.getElementById('c');
 const R=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(devicePixelRatio);
@@ -142,21 +138,20 @@ function prism(poly,y0,y1){ // poly in (X,Z), extruded along +Y
   const g=new THREE.ExtrudeGeometry(sh,{depth:y1-y0,bevelEnabled:false});
   g.rotateX(-Math.PI/2);g.translate(0,y0,0);return g;}
 function add(g){conc.add(new THREE.Mesh(g,cmat));conc.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,20),emat));}
-add(prism(D.plan,0,9055));
-add(prism([[40,0],[1270,0],[1270,F(75)],[40,F(75)]],9055,9095)); // front 75 of the top step (slope Z 70-80 simplified)
-const [cx0,cx1,cy0,cy1,cz0,cz1]=D.corbel;add(prism([[cx0,cz0],[cx1,cz0],[cx1,cz1],[cx0,cz1]],cy0,cy1));
-// groove on MF face, top-notch line: drawn as lines
+for(const s of D.solids)add(prism(s.poly,s.y0,s.y1));
+// groove etc.: drawn as lines
 const gl=new THREE.LineBasicMaterial({color:'#a9a59b'});
-for(const y of[5045,5085]){const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,y,F(200)),new THREE.Vector3(1310,y,F(200))]);conc.add(new THREE.Line(g,gl));}
+for(const l of D.lines){const g=new THREE.BufferGeometry().setFromPoints(l.map(q=>new THREE.Vector3(...q)));conc.add(new THREE.Line(g,gl));}
 
 // ---- inserts
 const ins=new THREE.Group();S.add(ins);
 const vmat=new THREE.MeshStandardMaterial({color:'#6f9fe6',transparent:true,opacity:.4,depthWrite:false});
 const pmat=new THREE.MeshStandardMaterial({color:'#a19d94',transparent:true,opacity:.45,depthWrite:false});
 const amat=new THREE.MeshStandardMaterial({color:'#c9a227',metalness:.6,roughness:.3});
-for(const t of D.tubes){const g=new THREE.CylinderGeometry(t.r,t.r,t.y1-t.y0,24,1,true);const m=new THREE.Mesh(g,vmat);m.position.set(t.x,(t.y0+t.y1)/2,t.z);m.userData={info:{title:'N4 dowel tube',rows:{'Ø':'60','Y':t.y0+' → '+t.y1,'X':t.x,'Z (assumed)':F(t.z)}}};ins.add(m);}
-for(const[x,y]of D.pockets_side){const g=new THREE.BoxGeometry(25,150,80);const m=new THREE.Mesh(g,pmat);m.position.set(x===40?52.5:1257.5,y+75,F(65));ins.add(m);}
-for(const x of D.pockets_bot){const g=new THREE.BoxGeometry(130,25,75);const m=new THREE.Mesh(g,pmat);m.position.set(x,12.5,F(100));ins.add(m);}
+for(const t of D.tubes){const g=new THREE.CylinderGeometry(t.r,t.r,t.y1-t.y0,24,1,true);const m=new THREE.Mesh(g,vmat);m.position.set(t.x,(t.y0+t.y1)/2,t.z);m.userData={info:{title:'N4 dowel tube',rows:{'Ø':'60','Y':t.y0+' → '+t.y1,'X':t.x,'Z':F(t.z)}}};ins.add(m);}
+for(const b of D.boxes){const m=new THREE.Mesh(new THREE.BoxGeometry(...b.s),pmat);m.position.set(...b.c);m.userData={info:{title:'Shear-key pocket',rows:{size:b.s.join(' × ')+' mm'}}};ins.add(m);}
+for(const d of D.discs){const g=new THREE.CylinderGeometry(d.r,d.r,d.h,48);g.rotateX(Math.PI/2);const m=new THREE.Mesh(g,pmat);m.position.set(d.x,d.y,d.z);m.userData={info:{title:'MF-face recess',rows:{'Ø':2*d.r,depth:d.h,X:d.x,Y:d.y}}};ins.add(m);}
+for(const b of D.plates){const m=new THREE.Mesh(new THREE.BoxGeometry(...b.s),amat);m.position.set(...b.c);m.userData={info:{title:b.n.split(' ')[0]+' anchor plate',rows:{type:b.n.split(' ')[1],'plate':b.s.join(' × ')+' mm',X:b.c[0],'Y centre':b.c[1],'Z centre':b.z2}}};ins.add(m);}
 for(const a of D.anchors){const g=new THREE.CylinderGeometry(7,7,a.L,12);const m=new THREE.Mesh(g,amat);
   const dir=new THREE.Vector3(...a.dir);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);
   m.position.set(a.x,a.y,a.z).addScaledVector(dir,a.L/2);m.userData={info:{title:a.n.split(' ')[0]+' anchor',rows:{type:a.n.split(' ')[1],X:a.x,Y:a.y,Z:a.z2}}};ins.add(m);}
@@ -175,7 +170,7 @@ for(const[m,r]of Object.entries(D.rows)){
   tr.onclick=e=>{if(e.shiftKey){selectMark(m);return;}groups[m].visible=!groups[m].visible;tr.classList.toggle('off',!groups[m].visible);};
   tr.ondblclick=()=>{for(const k in groups){groups[k].visible=k===m;document.querySelector(`tr[data-m="${k}"]`).classList.toggle('off',k!==m);}};
   tb.appendChild(tr);}
-document.getElementById('tot').innerHTML=`<span>Bars</span><b>${n} / 421</b><span>BBS length</span><b>${totL.toLocaleString()} mm</b><span>Weight (BBS lengths)</span><b class="ok">${totKg.toFixed(2)} kg</b><span>Weight (3D centre-lines)</span><b>${tot3.toFixed(2)} kg</b><span>Concrete</span><b>2.27 m³ · 5675.97 kg</b>`;
+document.getElementById('tot').innerHTML=`<span>Bars</span><b>${n} / ${D.nbbs}</b><span>BBS length</span><b>${totL.toLocaleString()} mm</b><span>Weight (BBS lengths)</span><b class="ok">${totKg.toFixed(2)} kg</b><span>Weight (3D centre-lines)</span><b>${tot3.toFixed(2)} kg</b><span>Concrete</span><b>${D.concrete}</b>`;
 const setAll=v=>{for(const k in groups){groups[k].visible=v;document.querySelector(`tr[data-m="${k}"]`).classList.toggle('off',!v);}};
 document.getElementById('all').onclick=()=>setAll(true);document.getElementById('none').onclick=()=>setAll(false);
 document.getElementById('clash').onclick=e=>{clash.visible=!clash.visible;e.target.classList.toggle('on',clash.visible);};
@@ -199,10 +194,9 @@ canvas.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e
     'Mark qty':r.Quantity,'Mark weight':r.Weight,'Start (X,Y,Z)':[p[0][0],p[0][1],F(p[0][2])].map(v=>Math.round(v)).join(', '),'End (X,Y,Z)':(q=>[q[0],q[1],F(q[2])])(p[p.length-1]).map(v=>Math.round(v)).join(', ')});});
 
 // ---- views
-const C=new THREE.Vector3(655,4550,0);
 // cameras: front = from the corbel side (Z<0 in drawing) like Elevation A; side = like Section 1 (corbel on the left); top = like Section 4
-const V={iso:[[-9500,10500,15500],new THREE.Vector3(655,4800,0)],front:[[655,4800,19000],new THREE.Vector3(655,4800,0)],side:[[20000,4800,-100],new THREE.Vector3(655,4800,-100)],top:[[655,15000,-101],new THREE.Vector3(655,9100,-100)],
-  edge:[[-420,1950,520],new THREE.Vector3(110,1570,-100)],corbel:[[-1300,5300,2300],new THREE.Vector3(655,4600,0)],bottom:[[-1600,-900,1900],new THREE.Vector3(655,500,-100)]};
+const V={};const vb=document.getElementById('views');
+for(const[k,[label,p,t]]of Object.entries(D.views)){V[k]=[p,new THREE.Vector3(...t)];const b=document.createElement('button');b.className='view';b.dataset.v=k;b.textContent=label;vb.appendChild(b);}
 function go(v){const[p,t]=V[v];cam.position.set(...p);ctl.target.copy(t);cam.up.set(0,1,0);if(v==='top')cam.up.set(0,0,-1);ctl.update();
   document.querySelectorAll('.view').forEach(b=>b.classList.toggle('on',b.dataset.v===v));}
 document.querySelectorAll('.view').forEach(b=>b.onclick=()=>go(b.dataset.v));

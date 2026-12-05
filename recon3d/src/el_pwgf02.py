@@ -165,3 +165,24 @@ for xa in (140, 540):  # N1 RR-SA-5.0-240: plate 15 (X) x 40 (Z 80-120), Y 8620 
 for ya in (920, 3495, 5325, 7900):  # N2 RR-SA-2.5-150: plate 30 (X) x 10 (Y), 150 deep from its face
     for xa, z0 in ((140, 0), (540, 40)):
         _plate("N2", [(x, ya, z) for x in _rng(xa - 10, xa + 10) for z in _rng(z0, z0 + 145)], 5)
+
+
+# ---------------------------------------------------------------- viewer (step 9); z in the drawing frame (flipped in the page)
+VIEWER = dict(
+    concrete="1.11 m³ · 2783.54 kg",
+    solids=[dict(poly=list(PLAN.exterior.coords)[:-1], y0=0, y1=TOP),
+            dict(poly=[(0, -150), (460, -150), (460, 0), (0, 0)], y0=CY0, y1=CY1)],  # corbel
+    lines=[[[0, y, 200], [680, y, 200]] for y in (5045, 5085)],  # groove on the MF face
+    boxes=[dict(c=[52.5, s + 75, 60], s=[25, 150, 80]) for s in SK_Y]            # shear keys, left notch face
+    + [dict(c=[545, s + 75, 52.5], s=[80, 150, 25]) for s in SK_Y]               # shear keys, rebate floor
+    + [dict(c=[x, 12.5, 100], s=[130, 25, 75]) for x in (150, 340)],             # bottom pockets
+    discs=[dict(x=x, y=y, z=192.5, r=150, h=15) for x, y in RECESS],              # MF recesses Ø300 x 15
+    tubes=[dict(x=x, z=100, r=30, y0=y0, y1=1060) for x, y0 in TUBES],
+    anchors=[],
+    plates=[dict(n="N1 RR-SA-5.0-240", c=[x, 8740, 100], s=[15, 240, 40]) for x in (140, 540)]
+    + [dict(n="N2 RR-SA-2.5-150", c=[x, y, z0 + 75], s=[30, 10, 150]) for y in (920, 3495, 5325, 7900) for x, z0 in ((140, 0), (540, 40))],
+    views=dict(iso=["3D", [-9300, 10200, 15300], [340, 4500, 0]], front=["Elevation A", [340, 4600, 17500], [340, 4600, 0]],
+               side=["Elevation B", [17500, 4600, -100], [340, 4600, -100]], top=["Top", [340, 14000, -101], [340, 8860, -100]],
+               corbel=["Corbel", [-1100, 9500, 1700], [260, 8650, 0]], rebate=["Rebate close-up", [760, 1720, 620], [545, 1450, -40]],
+               bottom=["Bottom / tubes", [820, -520, 760], [340, 260, -100]]),
+)

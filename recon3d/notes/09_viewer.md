@@ -29,3 +29,6 @@ The drawing frame (X right, Y up, Z away from the elevation viewer) is **left-ha
 
 ## Dark mode (user request, 2026-12-05)
 The template in `src/viewer.py` is now dark: background #121315, dark panels, light text, lighter concrete edges, L recoloured from near-black to light grey (#c9c9c9) so it shows. It applies to every viewer `viewer.py` generates. PW-GF-01's viewer was regenerated; `view_iso.png` / `view_front.png` / `view_edge.png` were re-shot.
+
+## Generic viewer (2026-12-05, with PW-GF-02)
+`python3 src/viewer.py <element> <bbs.json> <out_dir>`; element data in `el_<element>.py` → `VIEWER`. PW-GF-01's tube-clash markers now come from its `in_tube` test (15 bars: B1 ×10, F ×3, H ×2) instead of the hand-typed list; same-mark clash pairs are skipped.

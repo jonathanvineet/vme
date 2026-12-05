@@ -117,3 +117,26 @@ INSERTS = []  # anchors are not in the clash check for PW-GF-01
 PROJECTING = {"B1", "C", "I", "L", "J"}  # allowed to leave the concrete (notes/07)
 
 
+
+
+# ---------------------------------------------------------------- viewer (step 9)
+_SK = (175, 598, 1198, 1798, 2398, 2998, 3598, 4198, 4798, 5398, 5998, 6598, 7198, 7798, 8398)
+VIEWER = dict(
+    concrete="2.27 m³ · 5675.97 kg",
+    solids=[dict(poly=[(40, 0), (1270, 0), (1270, 130), (1310, 140), (1310, 190), (1300, 200), (10, 200), (0, 190), (0, 140), (40, 130)], y0=0, y1=9055),
+            dict(poly=[(40, 0), (1270, 0), (1270, 75), (40, 75)], y0=9055, y1=9095),  # front 75 of the top step (slope Z 70-80 simplified)
+            dict(poly=[(505, -250), (805, -250), (805, 0), (505, 0)], y0=4405, y1=4655)],  # corbel
+    lines=[[[0, y, 200], [1310, y, 200]] for y in (5045, 5085)],  # groove on the MF face
+    boxes=[dict(c=[52.5, y + 75, 65], s=[25, 150, 80]) for y in _SK] + [dict(c=[1257.5, y + 75, 65], s=[25, 150, 80]) for y in _SK + (8820,)]
+    + [dict(c=[x, 12.5, 100], s=[130, 25, 75]) for x in TUBES_X],
+    discs=[],
+    tubes=[dict(x=x, z=100, r=30, y0=25, y1=1060) for x in TUBES_X],
+    anchors=[dict(n="N1 RR-SA-5.0-240", x=x, y=9055, z=100, dir=[0, -1, 0], L=240) for x in (270.5, 1039.5)]
+    + [dict(n="N2 RR-SA-1.4-160", x=x, y=y, z=0, dir=[0, 0, 1], L=160) for x in (270, 1040) for y in (945, 3600, 5495, 8150)]
+    + [dict(n="N3 RR-SA-2.5-200", x=1270, y=y, z=105, dir=[-1, 0, 0], L=200) for y in (945, 3600, 5495, 8150)],
+    plates=[],
+    views=dict(iso=["3D", [-9500, 10500, 15500], [655, 4800, 0]], front=["Elevation A", [655, 4800, 19000], [655, 4800, 0]],
+               side=["Section 1", [20000, 4800, -100], [655, 4800, -100]], top=["Top", [655, 15000, -101], [655, 9100, -100]],
+               corbel=["Corbel", [-1300, 5300, 2300], [655, 4600, 0]], bottom=["Bottom", [-1600, -900, 1900], [655, 500, -100]],
+               edge=["Edge close-up", [-420, 1950, 520], [110, 1570, -100]]),
+)
