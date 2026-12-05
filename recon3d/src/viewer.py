@@ -66,27 +66,27 @@ TEMPLATE = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>__TITLE__ - 3D rebar</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{--bg:#f4f3ef;--ink:#1d1d1b;--mute:#6b6a65;--line:#d9d7cf;--panel:#fffffff0}
+:root{color-scheme:dark;--bg:#121315;--ink:#e6e4df;--mute:#8d8b86;--line:#2e3034;--panel:#1b1d20f2;--soft:#23262a;--hov:#2a2d32;--sel:#33373d}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 #c{position:fixed;inset:0}
-.panel{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 12px #0000000d}
+.panel{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 18px #00000066}
 #side{top:12px;left:12px;width:318px;max-height:calc(100% - 24px);overflow:auto;padding:14px}
 h1{font-size:15px;margin:0 0 2px}.sub{color:var(--mute);margin:0 0 12px;font-size:12px}
-.tot{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 10px;background:#f7f6f2;border-radius:8px;margin-bottom:12px;font-variant-numeric:tabular-nums}
-.tot b{text-align:right}.ok{color:#1d7a3a}
+.tot{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 10px;background:var(--soft);border-radius:8px;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.tot b{text-align:right}.ok{color:#5fc27e}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 td,th{padding:3px 4px;text-align:right;white-space:nowrap}th{color:var(--mute);font-weight:500;font-size:11px;border-bottom:1px solid var(--line)}
 td:first-child,th:first-child{text-align:left}
-tr.m{cursor:pointer}tr.m:hover{background:#f1efe8}tr.m.off{opacity:.35}tr.m.sel{background:#e9e6dc}
+tr.m{cursor:pointer}tr.m:hover{background:var(--hov)}tr.m.off{opacity:.35}tr.m.sel{background:var(--sel)}
 .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
-button{font:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;color:var(--ink)}
-button:hover{background:#f1efe8}button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+button{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--soft);border-radius:6px;padding:4px 8px;cursor:pointer;color:var(--ink)}
+button:hover{background:var(--hov)}button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 label{display:flex;align-items:center;gap:6px;margin-top:10px;color:var(--mute)}
 #info{right:12px;top:12px;width:260px;padding:12px 14px;display:none}
 #info h2{font-size:14px;margin:0 0 6px}#info dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-variant-numeric:tabular-nums}#info dt{color:var(--mute)}#info dd{margin:0;text-align:right}
 #hint{position:fixed;bottom:12px;right:12px;color:var(--mute);font-size:11px}
-.warn{color:#b3261e}
+.warn{color:#ff6b5e}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
@@ -112,14 +112,14 @@ const F=z=>-z;
 D.bars.forEach(b=>b.p.forEach(q=>q[2]=F(q[2])));D.plan=D.plan.map(([x,z])=>[x,F(z)]);
 D.corbel=[D.corbel[0],D.corbel[1],D.corbel[2],D.corbel[3],F(D.corbel[5]),F(D.corbel[4])];
 D.tubes.forEach(t=>t.z=F(t.z));D.anchors.forEach(a=>{a.z2=a.z;a.z=F(a.z);a.dir[2]=F(a.dir[2]);});D.clashes.forEach(c=>c.p[2]=F(c.p[2]));
-const COL={A:'#4e79a7',A1:'#76b7b2',B:'#59a14f',B1:'#8cd17d',C:'#b6992d',D:'#f28e2b',E:'#e15759',E1:'#ff9d9a',F:'#9c755f',G:'#7a4ea7',H:'#b07aa1',I:'#d37295',J:'#e8a33d',K:'#2f8f9d',L:'#3b3b3b'};
+const COL={A:'#4e79a7',A1:'#76b7b2',B:'#59a14f',B1:'#8cd17d',C:'#b6992d',D:'#f28e2b',E:'#e15759',E1:'#ff9d9a',F:'#9c755f',G:'#7a4ea7',H:'#b07aa1',I:'#d37295',J:'#e8a33d',K:'#2f8f9d',L:'#c9c9c9'};
 const UNIT=d=>Math.PI/4*(d/1000)**2*7860;
 const canvas=document.getElementById('c');
 const R=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(devicePixelRatio);
-const S=new THREE.Scene();S.background=new THREE.Color('#f4f3ef');
+const S=new THREE.Scene();S.background=new THREE.Color('#121315');
 const cam=new THREE.PerspectiveCamera(35,1,10,100000);
 const ctl=new OrbitControls(cam,canvas);ctl.enableDamping=true;
-S.add(new THREE.HemisphereLight(0xffffff,0x8a877c,1.1));const dl=new THREE.DirectionalLight(0xffffff,1.4);dl.position.set(-3000,8000,-6000);S.add(dl);
+S.add(new THREE.HemisphereLight(0xffffff,0x3a3936,1.25));const dl=new THREE.DirectionalLight(0xffffff,1.4);dl.position.set(-3000,8000,-6000);S.add(dl);
 const dl2=new THREE.DirectionalLight(0xffffff,.5);dl2.position.set(4000,2000,6000);S.add(dl2);
 
 // ---- bars
@@ -135,8 +135,8 @@ D.bars.forEach((b,i)=>{
 
 // ---- concrete (same profile as notes/06)
 const conc=new THREE.Group();S.add(conc);
-const cmat=new THREE.MeshStandardMaterial({color:'#b9b5aa',transparent:true,opacity:.18,depthWrite:false,side:THREE.DoubleSide,roughness:.9});
-const emat=new THREE.LineBasicMaterial({color:'#5f5c55',transparent:true,opacity:.55});
+const cmat=new THREE.MeshStandardMaterial({color:'#8e8a80',transparent:true,opacity:.18,depthWrite:false,side:THREE.DoubleSide,roughness:.9});
+const emat=new THREE.LineBasicMaterial({color:'#a9a59b',transparent:true,opacity:.6});
 function prism(poly,y0,y1){ // poly in (X,Z), extruded along +Y
   const sh=new THREE.Shape(poly.map(([x,z])=>new THREE.Vector2(x,-z)));
   const g=new THREE.ExtrudeGeometry(sh,{depth:y1-y0,bevelEnabled:false});
@@ -146,13 +146,13 @@ add(prism(D.plan,0,9055));
 add(prism([[40,0],[1270,0],[1270,F(75)],[40,F(75)]],9055,9095)); // front 75 of the top step (slope Z 70-80 simplified)
 const [cx0,cx1,cy0,cy1,cz0,cz1]=D.corbel;add(prism([[cx0,cz0],[cx1,cz0],[cx1,cz1],[cx0,cz1]],cy0,cy1));
 // groove on MF face, top-notch line: drawn as lines
-const gl=new THREE.LineBasicMaterial({color:'#5f5c55'});
+const gl=new THREE.LineBasicMaterial({color:'#a9a59b'});
 for(const y of[5045,5085]){const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,y,F(200)),new THREE.Vector3(1310,y,F(200))]);conc.add(new THREE.Line(g,gl));}
 
 // ---- inserts
 const ins=new THREE.Group();S.add(ins);
-const vmat=new THREE.MeshStandardMaterial({color:'#3d6fb6',transparent:true,opacity:.35,depthWrite:false});
-const pmat=new THREE.MeshStandardMaterial({color:'#7d7a72',transparent:true,opacity:.5,depthWrite:false});
+const vmat=new THREE.MeshStandardMaterial({color:'#6f9fe6',transparent:true,opacity:.4,depthWrite:false});
+const pmat=new THREE.MeshStandardMaterial({color:'#a19d94',transparent:true,opacity:.45,depthWrite:false});
 const amat=new THREE.MeshStandardMaterial({color:'#c9a227',metalness:.6,roughness:.3});
 for(const t of D.tubes){const g=new THREE.CylinderGeometry(t.r,t.r,t.y1-t.y0,24,1,true);const m=new THREE.Mesh(g,vmat);m.position.set(t.x,(t.y0+t.y1)/2,t.z);m.userData={info:{title:'N4 dowel tube',rows:{'Ø':'60','Y':t.y0+' → '+t.y1,'X':t.x,'Z (assumed)':F(t.z)}}};ins.add(m);}
 for(const[x,y]of D.pockets_side){const g=new THREE.BoxGeometry(25,150,80);const m=new THREE.Mesh(g,pmat);m.position.set(x===40?52.5:1257.5,y+75,F(65));ins.add(m);}
@@ -162,7 +162,7 @@ for(const a of D.anchors){const g=new THREE.CylinderGeometry(7,7,a.L,12);const m
   m.position.set(a.x,a.y,a.z).addScaledVector(dir,a.L/2);m.userData={info:{title:a.n.split(' ')[0]+' anchor',rows:{type:a.n.split(' ')[1],X:a.x,Y:a.y,Z:a.z2}}};ins.add(m);}
 // ---- clashes
 const clash=new THREE.Group();S.add(clash);clash.visible=false;
-const kmat=new THREE.MeshBasicMaterial({color:'#d62728',wireframe:true});
+const kmat=new THREE.MeshBasicMaterial({color:'#ff4d4d',wireframe:true});
 for(const c of D.clashes){const m=new THREE.Mesh(new THREE.SphereGeometry(30,12,8),kmat);m.position.set(...c.p);m.userData={info:{title:'Clash',rows:{what:c.t,'X, Y, Z':[c.p[0],c.p[1],F(c.p[2])].map(v=>Math.round(v)).join(', ')}}};clash.add(m);}
 
 // ---- side panel

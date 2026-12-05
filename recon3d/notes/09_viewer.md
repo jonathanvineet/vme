@@ -26,3 +26,6 @@ The drawing frame (X right, Y up, Z away from the elevation viewer) is **left-ha
 * Drawing check (R Section 2, DXF + PDF crop `pdf_s2_left.png`): **G (T16) is detailed seated inside the bend of B**. B's inner bend radius is 32, centred (X 110, Z 70); G is at (103, 48.3) r 8 → **1.2 mm gap** in the drawing itself. That's the corner bar the U wraps around (standard detailing). E1's corner bar (X 75) overlaps the outside of the same bend by 1.9 mm in the drawing.
 * The "going into" look was my rendering: 10 mm chords on bends cut the inside of the arc, and 8-sided tubes. **Fixed:** arcs now ≤ 3 mm chords (build3d.py), 16-sided tubes (viewer.py). B×G max overlap went 0.8 → 0.3 mm (contact). Lengths unchanged (3D weight 564.29 kg).
 * New "Edge close-up" view (`?view=edge`): B wrapping both G bars, B1 loops projecting into the notch.
+
+## Dark mode (user request, 2026-12-05)
+The template in `src/viewer.py` is now dark: background #121315, dark panels, light text, lighter concrete edges, L recoloured from near-black to light grey (#c9c9c9) so it shows. It applies to every viewer `viewer.py` generates. PW-GF-01's viewer was regenerated; `view_iso.png` / `view_front.png` / `view_edge.png` were re-shot.
