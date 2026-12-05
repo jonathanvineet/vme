@@ -1,0 +1,23 @@
+# Step 9: 3D viewer (PW-GF-01)
+
+**Status: ✅ built and visually checked against the R PDF.** `python3 src/viewer.py out/PW-GF-01/bbs.json out/PW-GF-01 "MF PW-GF-01"` → `out/PW-GF-01/viewer.html` (0.11 MB, self-contained data; three.js 0.160 from unpkg, so it needs internet the first time).
+
+## What it shows
+* All 421 bars as tubes at true diameter, coloured by mark (data `bars3d.json` from step 8, straight runs simplified to end points).
+* Concrete (translucent, slider): plan profile with the 40 notch / slopes / chamfers, top step, corbel, groove lines. Built from the same numbers as the step 6 volume.
+* Inserts: 5 dowel tubes (blue, Z 100 assumed), 31 side and 5 bottom shear-key pockets, 14 anchors (gold rods, length = type embedment).
+* "Clashes" button: red markers at the F and B1 crossings of the dowel tubes (step 8).
+* Table: per mark qty / BBS L / 3D L (green = within the 25 mm band) / kg. Click = toggle, double-click = solo, shift-click = BBS row.
+* Click a bar → shape, Ø, BBS length, 3D centre-line, pass/fail, start/end in the DRAWING frame.
+* Views: 3D · Elevation A · Section 1 · Top (= Section 4) · Corbel · Bottom. URL `?view=front&clash` opens directly.
+
+## ⚠️ Handedness (important for every later element)
+The drawing frame (X right, Y up, Z away from the elevation viewer) is **left-handed**. Fed straight into three.js (right-handed), the model is a **mirror image**: Elevation A showed X increasing to the left. Fix: flip Z once at load (`F = z => -z`) and flip it back for displayed coordinates. Verified: front camera from the corbel side → X right as in Elevation A; side camera → corbel on the left with C projecting left at the top, as in R Section 1.
+
+## Visual check vs R PDF (`out/PW-GF-01/compare.png`)
+* Elevation: 5 projecting T20 at the top (I ×3, L ×2) at the same X; L cranks near the bottom; corbel bars at mid-height ✓
+* Section 1: corbel left, J dowels above it, C projecting left at the top, H/F caps at the ends ✓
+* Bottom view: tubes over the bottom pockets, the B1 loops and F caps crossing them (the clash) ✓
+
+## Screenshots (headless)
+`"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --use-angle=swiftshader --enable-unsafe-swiftshader --window-size=1500,1000 --virtual-time-budget=15000 --screenshot=out.png "file://…/viewer.html?view=iso"`

@@ -22,7 +22,7 @@ tallies with the company's bar bending schedule (BBS)**.
 | 6 | **Concrete shape from M1/M2**: outline, corbels, notches, grooves, shear keys | volume == Weight Schedule (2.27 m³ / 5675.97 kg) | ✅ 99.90 % (2.272696 vs 2.270388 m³), residual 5.8 kg = anchor recesses? (`06_concrete.md`) |
 | 7 | **Inserts and projecting bars from M2**: anchors, dowel tubes, U/projecting/dowel bars (N-refs) | counts == Insert/U-bar/Projecting/Dowel schedules; N-bars map onto BBS marks | ✅ 14 anchors + 5 tubes located; N11=B1, N12=C, N15=I+L, N17=J (`07_inserts.md`) |
 | 8 | **Assemble 3D**: every bar as a 3D polyline (centreline + diameter) | Σ length and Σ weight per mark == BBS; all bars inside the concrete with the right cover | ✅ 15/15 marks, 421 bars, 735 300 mm / 566.19 kg; ⚠️ F/B1 clash with dowel tubes (`08_assembly.md`) |
-| 9 | **Viewer / export** | visual check against the PDFs | |
+| 9 | **Viewer / export** | visual check against the PDFs | ✅ `out/PW-GF-01/viewer.html`; mirror (handedness) bug found and fixed (`09_viewer.md`) |
 | 10 | Roll out to the other elements (and Apollo) | same checks per element | |
 
 ## Layout
