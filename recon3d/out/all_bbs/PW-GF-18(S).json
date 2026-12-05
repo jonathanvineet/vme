@@ -1,0 +1,524 @@
+{
+ "tables": [
+  {
+   "title": "Rebar schedule for PW-GF-18(A)",
+   "columns": [
+    "Schedule Mark",
+    "Bar Diameter",
+    "Shape",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "G",
+    "Bar Length",
+    "Total Bar Length",
+    "Quantity",
+    "Weight"
+   ],
+   "rows": [
+    {
+     "Schedule Mark": "A",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_00",
+     "A": "0 mm",
+     "B": "1100 mm",
+     "C": "0 mm",
+     "D": "0 mm",
+     "E": "0 mm",
+     "G": "0 mm",
+     "Bar Length": "1100 mm",
+     "Total Bar Length": "5500 mm",
+     "Quantity": "5",
+     "Weight": "2.17 kg"
+    },
+    {
+     "Schedule Mark": "A1",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_00",
+     "A": "0 mm",
+     "B": "1330 mm",
+     "C": "0 mm",
+     "D": "0 mm",
+     "E": "0 mm",
+     "G": "0 mm",
+     "Bar Length": "1350 mm",
+     "Total Bar Length": "35100 mm",
+     "Quantity": "26",
+     "Weight": "13.87 kg"
+    },
+    {
+     "Schedule Mark": "A2",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_00",
+     "A": "0 mm",
+     "B": "1440 mm",
+     "C": "0 mm",
+     "D": "0 mm",
+     "E": "0 mm",
+     "G": "0 mm",
+     "Bar Length": "1450 mm",
+     "Total Bar Length": "43500 mm",
+     "Quantity": "30",
+     "Weight": "17.19 kg"
+    },
+    {
+     "Schedule Mark": "A3",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_00",
+     "A": "0 mm",
+     "B": "4995 mm",
+     "C": "0 mm",
+     "D": "0 mm",
+     "E": "0 mm",
+     "G": "0 mm",
+     "Bar Length": "5000 mm",
+     "Total Bar Length": "45000 mm",
+     "Quantity": "9",
+     "Weight": "17.78 kg"
+    },
+    {
+     "Schedule Mark": "A4",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_00",
+     "A": "0 mm",
+     "B": "5035 mm",
+     "C": "0 mm",
+     "D": "0 mm",
+     "E": "0 mm",
+     "G": "0 mm",
+     "Bar Length": "5050 mm",
+     "Total Bar Length": "35350 mm",
+     "Quantity": "7",
+     "Weight": "13.97 kg"
+    },
+    {
+     "Schedule Mark": "B",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_17",
+     "A": "0 mm",
+     "B": "400 mm",
+     "C": "90 mm",
+     "D": "400 mm",
+     "E": "0 mm",
+     "G": "0 mm",
+     "Bar Length": "875 mm",
+     "Total Bar Length": "42875 mm",
+     "Quantity": "49",
+     "Weight": "16.94 kg"
+    },
+    {
+     "Schedule Mark": "B1",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_17",
+     "A": "0 mm",
+     "B": "400 mm",
+     "C": "120 mm",
+     "D": "400 mm",
+     "E": "0 mm",
+     "G": "0 mm",
+     "Bar Length": "900 mm",
+     "Total Bar Length": "12600 mm",
+     "Quantity": "14",
+     "Weight": "4.98 kg"
+    },
+    {
+     "Schedule Mark": "B2",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_17",
+     "A": "0 mm",
+     "B": "400 mm",
+     "C": "140 mm",
+     "D": "400 mm",
+     "E": "0 mm",
+     "G": "0 mm",
+     "Bar Length": "900 mm",
+     "Total Bar Length": "27000 mm",
+     "Quantity": "30",
+     "Weight": "10.67 kg"
+    },
+    {
+     "Schedule Mark": "C",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_17A",
+     "A": "0 mm",
+     "B": "375 mm",
+     "C": "580 mm",
+     "D": "0 mm",
+     "E": "0 mm",
+     "G": "0 mm",
+     "Bar Length": "950 mm",
+     "Total Bar Length": "5700 mm",
+     "Quantity": "6",
+     "Weight": "2.25 kg"
+    },
+    {
+     "Schedule Mark": "D",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_T1",
+     "A": "70 mm",
+     "B": "330 mm",
+     "C": "220 mm",
+     "D": "330 mm",
+     "E": "220 mm",
+     "G": "70 mm",
+     "Bar Length": "1200 mm",
+     "Total Bar Length": "44400 mm",
+     "Quantity": "37",
+     "Weight": "17.54 kg"
+    },
+    {
+     "Schedule Mark": "E",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_T10",
+     "A": "70 mm",
+     "B": "220 mm",
+     "C": "0 mm",
+     "D": "0 mm",
+     "E": "0 mm",
+     "G": "70 mm",
+     "Bar Length": "375 mm",
+     "Total Bar Length": "13875 mm",
+     "Quantity": "37",
+     "Weight": "5.48 kg"
+    },
+    {
+     "Schedule Mark": "F",
+     "Bar Diameter": "12 mm",
+     "Shape": "M_00",
+     "A": "0 mm",
+     "B": "1100 mm",
+     "C": "0 mm",
+     "D": "0 mm",
+     "E": "0 mm",
+     "G": "0 mm",
+     "Bar Length": "1125 mm",
+     "Total Bar Length": "1125 mm",
+     "Quantity": "1",
+     "Weight": "1.00 kg"
+    },
+    {
+     "Schedule Mark": "F1",
+     "Bar Diameter": "12 mm",
+     "Shape": "M_00",
+     "A": "0 mm",
+     "B": "1120 mm",
+     "C": "0 mm",
+     "D": "0 mm",
+     "E": "0 mm",
+     "G": "0 mm",
+     "Bar Length": "1125 mm",
+     "Total Bar Length": "3375 mm",
+     "Quantity": "3",
+     "Weight": "3.00 kg"
+    },
+    {
+     "Schedule Mark": "G",
+     "Bar Diameter": "16 mm",
+     "Shape": "M_00",
+     "A": "0 mm",
+     "B": "4995 mm",
+     "C": "0 mm",
+     "D": "0 mm",
+     "E": "0 mm",
+     "G": "0 mm",
+     "Bar Length": "5000 mm",
+     "Total Bar Length": "10000 mm",
+     "Quantity": "2",
+     "Weight": "15.80 kg"
+    },
+    {
+     "Schedule Mark": "H",
+     "Bar Diameter": "16 mm",
+     "Shape": "M_17",
+     "A": "0 mm",
+     "B": "800 mm",
+     "C": "200 mm",
+     "D": "800 mm",
+     "E": "0 mm",
+     "G": "0 mm",
+     "Bar Length": "1750 mm",
+     "Total Bar Length": "5250 mm",
+     "Quantity": "3",
+     "Weight": "8.30 kg"
+    },
+    {
+     "Schedule Mark": "H1",
+     "Bar Diameter": "16 mm",
+     "Shape": "M_17",
+     "A": "0 mm",
+     "B": "800 mm",
+     "C": "310 mm",
+     "D": "800 mm",
+     "E": "0 mm",
+     "G": "0 mm",
+     "Bar Length": "1850 mm",
+     "Total Bar Length": "3700 mm",
+     "Quantity": "2",
+     "Weight": "5.85 kg"
+    },
+    {
+     "Schedule Mark": "H2",
+     "Bar Diameter": "16 mm",
+     "Shape": "M_17",
+     "A": "0 mm",
+     "B": "800 mm",
+     "C": "1080 mm",
+     "D": "800 mm",
+     "E": "0 mm",
+     "G": "0 mm",
+     "Bar Length": "2625 mm",
+     "Total Bar Length": "5250 mm",
+     "Quantity": "2",
+     "Weight": "8.30 kg"
+    },
+    {
+     "Schedule Mark": "H3",
+     "Bar Diameter": "16 mm",
+     "Shape": "M_17",
+     "A": "0 mm",
+     "B": "800 mm",
+     "C": "1370 mm",
+     "D": "800 mm",
+     "E": "0 mm",
+     "G": "0 mm",
+     "Bar Length": "2900 mm",
+     "Total Bar Length": "5800 mm",
+     "Quantity": "2",
+     "Weight": "9.17 kg"
+    },
+    {
+     "Schedule Mark": "I",
+     "Bar Diameter": "20 mm",
+     "Shape": "M_00",
+     "A": "0 mm",
+     "B": "2020 mm",
+     "C": "0 mm",
+     "D": "0 mm",
+     "E": "0 mm",
+     "G": "0 mm",
+     "Bar Length": "2025 mm",
+     "Total Bar Length": "2025 mm",
+     "Quantity": "1",
+     "Weight": "5.00 kg"
+    },
+    {
+     "Schedule Mark": "I1",
+     "Bar Diameter": "20 mm",
+     "Shape": "M_00",
+     "A": "0 mm",
+     "B": "2015 mm",
+     "C": "0 mm",
+     "D": "0 mm",
+     "E": "0 mm",
+     "G": "0 mm",
+     "Bar Length": "2025 mm",
+     "Total Bar Length": "2025 mm",
+     "Quantity": "1",
+     "Weight": "5.00 kg"
+    },
+    {
+     "_total": {
+      "Total Bar Length": "349450 mm",
+      "Quantity": "267",
+      "Weight": "184.24 kg"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Rebar schedule for PW-GF-18(B)",
+   "columns": [
+    "Schedule Mark",
+    "Bar Diameter",
+    "Shape",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "Bar Length",
+    "Total Bar Length",
+    "Quantity",
+    "Weight"
+   ],
+   "rows": [
+    {
+     "Schedule Mark": "J",
+     "Bar Diameter": "10 mm",
+     "Shape": "Rebar Shape 9",
+     "A": "740 mm",
+     "B": "315 mm",
+     "C": "200 mm",
+     "D": "335 mm",
+     "E": "745 mm",
+     "Bar Length": "2250 mm",
+     "Total Bar Length": "15750 mm",
+     "Quantity": "7",
+     "Weight": "9.72 kg"
+    },
+    {
+     "Schedule Mark": "K",
+     "Bar Diameter": "16 mm",
+     "Shape": "Rebar Shape 31",
+     "A": "930 mm",
+     "B": "520 mm",
+     "C": "2510 mm",
+     "D": "275 mm",
+     "E": "1755 mm",
+     "Bar Length": "6000 mm",
+     "Total Bar Length": "6000 mm",
+     "Quantity": "1",
+     "Weight": "9.48 kg"
+    },
+    {
+     "Schedule Mark": "K1",
+     "Bar Diameter": "16 mm",
+     "Shape": "Rebar Shape 31",
+     "A": "930 mm",
+     "B": "520 mm",
+     "C": "2515 mm",
+     "D": "275 mm",
+     "E": "1755 mm",
+     "Bar Length": "6000 mm",
+     "Total Bar Length": "6000 mm",
+     "Quantity": "1",
+     "Weight": "9.48 kg"
+    },
+    {
+     "Schedule Mark": "K2",
+     "Bar Diameter": "16 mm",
+     "Shape": "Rebar Shape 31",
+     "A": "930 mm",
+     "B": "500 mm",
+     "C": "2550 mm",
+     "D": "255 mm",
+     "E": "1755 mm",
+     "Bar Length": "6000 mm",
+     "Total Bar Length": "6000 mm",
+     "Quantity": "1",
+     "Weight": "9.48 kg"
+    },
+    {
+     "Schedule Mark": "K3",
+     "Bar Diameter": "16 mm",
+     "Shape": "Rebar Shape 31",
+     "A": "930 mm",
+     "B": "495 mm",
+     "C": "2560 mm",
+     "D": "250 mm",
+     "E": "1755 mm",
+     "Bar Length": "6000 mm",
+     "Total Bar Length": "6000 mm",
+     "Quantity": "1",
+     "Weight": "9.48 kg"
+    },
+    {
+     "Schedule Mark": "K4",
+     "Bar Diameter": "16 mm",
+     "Shape": "Rebar Shape 31",
+     "A": "930 mm",
+     "B": "435 mm",
+     "C": "2675 mm",
+     "D": "195 mm",
+     "E": "1755 mm",
+     "Bar Length": "6000 mm",
+     "Total Bar Length": "6000 mm",
+     "Quantity": "1",
+     "Weight": "9.48 kg"
+    },
+    {
+     "Schedule Mark": "K5",
+     "Bar Diameter": "16 mm",
+     "Shape": "Rebar Shape 31",
+     "A": "890 mm",
+     "B": "475 mm",
+     "C": "2675 mm",
+     "D": "195 mm",
+     "E": "1750 mm",
+     "Bar Length": "6000 mm",
+     "Total Bar Length": "6000 mm",
+     "Quantity": "1",
+     "Weight": "9.48 kg"
+    },
+    {
+     "_total": {
+      "Total Bar Length": "51750 mm",
+      "Quantity": "13",
+      "Weight": "66.62 kg"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Rebar schedule for PW-GF-18(C)",
+   "columns": [
+    "Schedule Mark",
+    "Bar Diameter",
+    "Shape",
+    "A",
+    "B",
+    "C",
+    "Bar Length",
+    "Total Bar Length",
+    "Quantity",
+    "Weight"
+   ],
+   "rows": [
+    {
+     "Schedule Mark": "L",
+     "Bar Diameter": "20 mm",
+     "Shape": "26",
+     "A": "1145 mm",
+     "B": "290 mm",
+     "C": "4650 mm",
+     "Bar Length": "6100 mm",
+     "Total Bar Length": "6100 mm",
+     "Quantity": "1",
+     "Weight": "15.06 kg"
+    },
+    {
+     "_total": {
+      "Total Bar Length": "6100 mm",
+      "Quantity": "1",
+      "Weight": "15.06 kg"
+     }
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "rows": [
+   {
+    "dia": 8.0,
+    "length": 310900.0,
+    "weight": 122.83
+   },
+   {
+    "dia": 10.0,
+    "length": 15750.0,
+    "weight": 9.72
+   },
+   {
+    "dia": 12.0,
+    "length": 4500.0,
+    "weight": 4.0
+   },
+   {
+    "dia": 16.0,
+    "length": 66000.0,
+    "weight": 104.3
+   },
+   {
+    "dia": 20.0,
+    "length": 10150.0,
+    "weight": 25.06
+   }
+  ],
+  "total": {
+   "length": 407300.0,
+   "weight": 265.92
+  }
+ }
+}

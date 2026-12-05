@@ -1,0 +1,34 @@
+# 3D rebar reconstruction: plan and progress log
+
+**Goal:** rebuild each precast element in 3D (concrete, every bar, inserts) so that **every bar and every kg
+tallies with the company's bar bending schedule (BBS)**.
+
+**Rules I follow**
+1. One step at a time. Each step has a notes file (`notes/NN_*.md`) and a check script. A step is done only when its check passes (or each mismatch is explained) **and the user has confirmed**.
+2. The BBS is the authority for *what* bars exist (mark, dia, shape, legs, length, qty, weight).
+   The drawings (R, M) only say *where* they go. Every view is a different look at the **same** bars (M1/M2/M3 and R1/R2 are one element split over sheets), so nothing is ever counted twice.
+3. Never adjust a number to make a check pass. A mismatch gets investigated and written down.
+4. Pilot element: **MF PW-GF-01** (`library/01_MF-FACTORY_ESP24075/PW-GF-01`). It has M1, M2, R, S and all PDFs. Generalize only after the pilot tallies end-to-end.
+
+## Steps
+
+| # | Step | What gets checked | Status |
+|---|---|---|---|
+| 1 | **BBS arithmetic**: parse S-sheet tables, re-derive every number | qty×length, weights, table totals, per-dia summary, grand total | ✅ done, all 12 MF schedules pass (see `01_bbs_arithmetic.md`) |
+| 2 | **Bar shapes and cut length**: how legs A–G map to bar length (bend allowance, rounding) | recomputed cut length == BBS bar length for every mark | ⏳ next |
+| 3 | **R-sheet tags**: parse every tag `MARK -(qty)-Tdia@spacing`, link to BBS | every BBS mark is tagged; tag qty/dia == BBS | |
+| 4 | **R-sheet geometry, elevation**: bars drawn on `S-RBAR`, per mark: count, length, spacing, start/end | count == qty, drawn length ≈ leg lengths, spacing == tag spacing | |
+| 5 | **R-sheet geometry, sections**: depth of each layer in the thickness (cover, layer order) | cover == 30 mm (wall) / 25 mm (corbel) per the notes | |
+| 6 | **Concrete shape from M1/M2**: outline, corbels, notches, grooves, shear keys | volume == Weight Schedule (2.27 m³ / 5675.97 kg) | |
+| 7 | **Inserts and projecting bars from M2**: anchors, dowel tubes, U/projecting/dowel bars (N-refs) | counts == Insert/U-bar/Projecting/Dowel schedules; N-bars map onto BBS marks | |
+| 8 | **Assemble 3D**: every bar as a 3D polyline (centreline + diameter) | Σ length and Σ weight per mark == BBS; all bars inside the concrete with the right cover | |
+| 9 | **Viewer / export** | visual check against the PDFs | |
+| 10 | Roll out to the other elements (and Apollo) | same checks per element | |
+
+## Layout
+```
+recon3d/
+  notes/   ← these MD files (my working notes)
+  src/     ← bbs.py (parse BBS tables), check_bbs.py (step 1 checks) …
+  out/     ← DXF conversions, parsed JSON, check reports
+```

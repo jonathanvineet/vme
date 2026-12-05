@@ -1,0 +1,73 @@
+15 bar marks in 3 tables
+
+C1  total = qty x length
+   OK  A     62 x    1175 =     72850  (BBS 72850)
+   OK  A1    61 x    1250 =     76250  (BBS 76250)
+   OK  B    122 x     900 =    109800  (BBS 109800)
+   OK  B1    92 x     950 =     87400  (BBS 87400)
+   OK  C      7 x     875 =      6125  (BBS 6125)
+   OK  D      3 x    1425 =      4275  (BBS 4275)
+   OK  E     15 x    9000 =    135000  (BBS 135000)
+   OK  E1    14 x    9050 =    126700  (BBS 126700)
+   OK  F     27 x    1300 =     35100  (BBS 35100)
+   OK  G      4 x    9000 =     36000  (BBS 36000)
+   OK  H      4 x    2675 =     10700  (BBS 10700)
+   OK  I      3 x    1700 =      5100  (BBS 5100)
+   OK  J      2 x    1575 =      3150  (BBS 3150)
+   OK  K      3 x    2450 =      7350  (BBS 7350)
+   OK  L      2 x    9750 =     19500  (BBS 19500)
+
+C2  weight = total[m] x unit weight   (which formula fits?)
+   d2/162      worst error 0.0100 kg
+   steel 7850  worst error 0.1551 kg
+   steel 7860  worst error 0.0046 kg
+   -> using steel 7860
+   OK  A     72.850 m x 0.3951 =  28.782 kg  (BBS 28.78)
+   OK  A1    76.250 m x 0.3951 =  30.125 kg  (BBS 30.13)
+   OK  B    109.800 m x 0.3951 =  43.381 kg  (BBS 43.38)
+   OK  B1    87.400 m x 0.3951 =  34.531 kg  (BBS 34.53)
+   OK  C      6.125 m x 0.3951 =   2.420 kg  (BBS 2.42)
+   OK  D      4.275 m x 0.6173 =   2.639 kg  (BBS 2.64)
+   OK  E    135.000 m x 0.8889 = 120.008 kg  (BBS 120.01)
+   OK  E1   126.700 m x 0.8889 = 112.629 kg  (BBS 112.63)
+   OK  F     35.100 m x 0.8889 =  31.202 kg  (BBS 31.20)
+   OK  G     36.000 m x 1.5803 =  56.892 kg  (BBS 56.89)
+   OK  H     10.700 m x 1.5803 =  16.910 kg  (BBS 16.91)
+   OK  I      5.100 m x 2.4693 =  12.593 kg  (BBS 12.59)
+   OK  J      3.150 m x 2.4693 =   7.778 kg  (BBS 7.78)
+   OK  K      7.350 m x 2.4693 =  18.149 kg  (BBS 18.15)
+   OK  L     19.500 m x 2.4693 =  48.151 kg  (BBS 48.15)
+
+C3  table totals
+   OK  (A) 705300 mm / 414 bars / 492.11 kg   (BBS 705300 mm / 414 / 492.11 kg)
+   OK  (B) 10500 mm / 5 bars / 25.93 kg   (BBS 10500 mm / 5 / 25.93 kg)
+   OK  (C) 19500 mm / 2 bars / 48.15 kg   (BBS 19500 mm / 2 / 48.15 kg)
+
+C4  summary per diameter
+   OK  T8     352425 mm   139.24 kg (sum of rounded rows 139.24)   (BBS 352425 / 139.24)
+   OK  T10      4275 mm     2.64 kg (sum of rounded rows 2.64)   (BBS 4275 / 2.64)
+   OK  T12    296800 mm   263.84 kg (sum of rounded rows 263.84)   (BBS 296800 / 263.84)
+   OK  T16     46700 mm    73.80 kg (sum of rounded rows 73.80)   (BBS 46700 / 73.80)
+   OK  T20     35100 mm    86.67 kg (sum of rounded rows 86.67)   (BBS 35100 / 86.67)
+
+C5  grand total
+   OK  735300 mm  566.19 kg   (BBS 735300 / 566.19)   bars: 421
+
+C6  bar length vs sum of legs (observation, not a pass/fail)
+   A   T8   M_00           legs 1170                         =   1170   bar length   1175   diff    +5
+   A1  T8   M_00           legs 1250                         =   1250   bar length   1250   diff    +0
+   B   T8   M_17           legs 400+140+400                  =    940   bar length    900   diff   -40
+   B1  T8   M_17           legs 440+90+440                   =    970   bar length    950   diff   -20
+   C   T8   M_17A          legs 580+300                      =    880   bar length    875   diff    -5
+   D   T10  M_T1           legs 100+250+395+250+395+100      =   1490   bar length   1425   diff   -65
+   E   T12  M_00           legs 8990                         =   8990   bar length   9000   diff   +10
+   E1  T12  M_00           legs 9035                         =   9035   bar length   9050   diff   +15
+   F   T12  M_17           legs 600+125+600                  =   1325   bar length   1300   diff   -25
+   G   T16  M_00           legs 8995                         =   8995   bar length   9000   diff    +5
+   H   T16  M_17           legs 800+1150+800                 =   2750   bar length   2675   diff   -75
+   I   T20  M_00           legs 1680                         =   1680   bar length   1700   diff   +20
+   J   T20  Rebar Shape 8  legs 420+240+1000                 =   1660   bar length   1575   diff   -85
+   K   T20  Rebar Shape 9  legs 900+345+200+370+835          =   2650   bar length   2450   diff  -200
+   L   T20  26             legs 1125+365+8260                =   9750   bar length   9750   diff    +0
+
+ALL CHECKS PASS
