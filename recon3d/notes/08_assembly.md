@@ -41,5 +41,24 @@ Dowel tubes N4 (Ø60, Y 25 → 1060, Z centre 100 **assumed** = the Z of the dow
 These need a site adjustment (shift bars), or the tubes aren't at Z 100. Ask the company / check M2 detail.
 
 ## Not done yet
-* Bar-to-bar clash check (e.g. A at Z 34 r 4 vs E1 at Z 43.1 r 6 → 0.9 mm overlap from Revit rounding; need a tolerance).
+* ~~Bar-to-bar clash check~~ → done below.
 * C bend radius assumed 2d (4d also passes the length check: 856.5).
+
+## Bar-to-bar clash check (`src/clash.py`, added after the user spotted B/B1 crossing in the viewer)
+Overlap = (d1+d2)/2 − centre-line distance, sampled every 3 mm. 540 bar pairs overlap > 1 mm; **70 overlap > 3 mm** (`clashes.json`, red markers in the viewer).
+
+**Fix from this review:** B1's back is at centre-line X 4 / 1306 (S2 + S3 lines at X 0 / 8), not 8 / 1302. Now B1 = 940.8 vs BBS 950, still passes.
+
+**B and B1 are drawn exactly as modelled:** S2 and S3 both show B with legs at Z 34 / 166, back X 74, R 36, and B1 with legs at Z 34 / **120**, back X 4, R 20. So B1's inner leg running *between* the faces (inside the B loop) is the design. They intersect only where their independent pitches (148.6 vs 197.2) bring them within one bar diameter in Y.
+
+| Kind | Pairs | Overlap | Cause |
+|---|---|---|---|
+| Systematic, ≤ 2.5 mm | ~470 | 2.0–2.5 | Revit layer rounding: F legs at Z 42/158 vs T8 at Z 34/166 (needs 10, has 8); B bends wrap the corner E1 tightly. Not real. |
+| A1 × B | 18 | 3.6–7.9 | both at Z 166, @149.8 vs @148.6 drift into each other around Y 6000–7000 |
+| B × B1 | 9 | 4–8 | both legs at Z 34; their Y coincide at 4247, 4842, 5436, 6031, 6625, 7220 … |
+| E × F, E1 × F | 15 | 3.4–10.6 | F legs (Z 158 / 42) in the same layer as the E / E1 verticals; at the top set, X drifts across E |
+| C × G / E / I / F | 9 | 6.5–13.5 | C's 580 leg at Y 9017 runs through the tops of G, E, I and the top F caps (e.g. C at X 655 hits I at X 655) |
+| corbel: A×K, E×K, A×J, D×J, D×E, A/A1×D | 17 | 3.2–12.3 | the corbel bars cut through the wall mesh where an A / E bar happens to sit (e.g. A at Y 4621 vs K's leg at Y 4620) |
+| F × L, F × I | 2 | 4.9–12.4 | F caps vs the T20 dowels |
+
+These are in the company's Revit model (drawn positions); I'm not moving bars to hide them. On site the fixer shifts a bar by ~10 mm. They don't change any count, length or weight.

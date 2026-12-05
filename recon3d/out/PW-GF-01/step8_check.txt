@@ -4,7 +4,7 @@ mark dia     qty  BBS L     3D L min..max  len  BBS kg   3D kg min cover out mm/
 A    T8   62/62    1175   1174.0..  1174.0   OK   28.78   28.76      22.0          0            0  ✅
 A1   T8   61/61    1250   1250.0..  1250.0   OK   30.13   30.13      26.0          0            0  ✅
 B    T8  122/122    900    893.1..   893.1   OK   43.38   43.05      30.0          0            0  ✅
-B1   T8   92/92     950    932.8..   932.8   OK   34.53   33.91        --        128           10  ✅
+B1   T8   92/92     950    940.8..   940.8   OK   34.53   34.20        --        128           10  ✅
 C    T8    7/7      875    865.4..   865.4   OK    2.42    2.39        --        416            0  ✅
 D    T10   3/3     1425   1419.7..  1419.7   OK    2.64    2.63      25.0          0            0  ✅
 E    T12  15/15    9000   8995.0..  8995.0   OK  120.01  119.94      19.1          0            0  ✅
@@ -17,7 +17,7 @@ J    T20   2/2     1575   1551.3..  1551.3   OK    7.78    7.66        --       
 K    T20   3/3     2450   2443.3..  2443.3   OK   18.15   18.10      25.0          0            0  ✅
 L    T20   2/2     9750   9741.9..  9741.9   OK   48.15   48.11        --        710            0  ✅
 
-TOTAL bars 421 (BBS 421) | BBS length 735300 mm (BBS 735300) | weight from BBS lengths 566.19 kg (BBS 566.19) | weight of the 3D centre-lines 564.00 kg
+TOTAL bars 421 (BBS 421) | BBS length 735300 mm (BBS 735300) | weight from BBS lengths 566.19 kg (BBS 566.19) | weight of the 3D centre-lines 564.29 kg
 RESULT: ALL MARKS PASS ✅
 
 columns: 'out mm/bar' = centre-line length outside the concrete (allowed only for projecting marks B1 C I L J); 'bars in tube' = bars whose surface enters a dowel tube (tube Z centre 100 assumed); 'min cover' = concrete surface to bar surface, mm (non-projecting marks)

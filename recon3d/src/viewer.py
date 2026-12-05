@@ -52,6 +52,11 @@ def main():
         + [dict(t="B1 x tube 150", p=[150, y, 120]) for y in (120, 317, 514, 712, 909)]
         + [dict(t="B1 x tube 1160", p=[1160, y, 120]) for y in (100, 298, 495, 693, 891)],
     )
+    import os
+    if os.path.exists(f"{out}/clashes.json"):  # bar-to-bar clashes from clash.py, real ones only (> 3 mm)
+        for r in json.load(open(f"{out}/clashes.json")):
+            if r["overlap"] > 3:
+                data["clashes"].append(dict(t=f"{r['ma']} x {r['mb']} ({r['overlap']} mm)", p=r["at"]))
     html = TEMPLATE.replace("__DATA__", json.dumps(data, separators=(",", ":"))).replace("__TITLE__", title)
     open(f"{out}/viewer.html", "w").write(html)
     print(f"wrote {out}/viewer.html ({len(html) / 1e6:.2f} MB, {len(data['bars'])} bars)")
@@ -158,7 +163,7 @@ for(const a of D.anchors){const g=new THREE.CylinderGeometry(7,7,a.L,12);const m
 // ---- clashes
 const clash=new THREE.Group();S.add(clash);clash.visible=false;
 const kmat=new THREE.MeshBasicMaterial({color:'#d62728',wireframe:true});
-for(const c of D.clashes){const m=new THREE.Mesh(new THREE.SphereGeometry(45,12,8),kmat);m.position.set(...c.p);m.userData={info:{title:'Clash',rows:{what:c.t,Y:c.p[1]}}};clash.add(m);}
+for(const c of D.clashes){const m=new THREE.Mesh(new THREE.SphereGeometry(30,12,8),kmat);m.position.set(...c.p);m.userData={info:{title:'Clash',rows:{what:c.t,'X, Y, Z':[c.p[0],c.p[1],F(c.p[2])].map(v=>Math.round(v)).join(', ')}}};clash.add(m);}
 
 // ---- side panel
 const tb=document.querySelector('#tbl tbody');let totL=0,totKg=0,tot3=0,n=0;
