@@ -1,0 +1,56 @@
+VIEWS: ['ELEVATION(REINF)-A', 'ELEVATION(REINF)-B', 'SECTION(REINF)-1', 'SECTION(REINF)-2', 'SECTION(REINF)-3']
+
+46 tags, 7 spacing combs, 0 orphan bodies []
+
+Per BBS mark: where it is tagged and whether qty/dia agree
+  OK  A   BBS T8   x60   M_00           tagged 3x in [ELEVATION(REINF)-A, ELEVATION(REINF)-B, SECTION(REINF)-2]  tag qty [60]
+  OK  A1  BBS T8   x60   M_00           tagged 3x in [ELEVATION(REINF)-A, ELEVATION(REINF)-B, SECTION(REINF)-2]  tag qty [60]
+  OK  B   BBS T8   x118  M_17           tagged 4x in [ELEVATION(REINF)-A, SECTION(REINF)-1]  tag qty [59]  <-- qty differs
+  OK  B1  BBS T8   x45   M_17           tagged 2x in [ELEVATION(REINF)-A, SECTION(REINF)-1]  tag qty [45]
+  OK  C   BBS T12  x2    M_00           tagged 2x in [ELEVATION(REINF)-B, SECTION(REINF)-1]  tag qty [2]
+  OK  C1  BBS T12  x2    M_00           tagged 2x in [ELEVATION(REINF)-B]  tag qty [1]  <-- qty differs
+  OK  C2  BBS T12  x16   M_00           tagged 6x in [ELEVATION(REINF)-A, ELEVATION(REINF)-B, SECTION(REINF)-2]  tag qty [8]  <-- qty differs
+  OK  D   BBS T12  x14   M_17           tagged 6x in [ELEVATION(REINF)-A, ELEVATION(REINF)-B, SECTION(REINF)-1, SECTION(REINF)-3]  tag qty [7]  <-- qty differs
+  OK  E   BBS T16  x4    M_00           tagged 4x in [ELEVATION(REINF)-A, SECTION(REINF)-1]  tag qty [2]  <-- qty differs
+  OK  F   BBS T16  x4    M_17           tagged 5x in [ELEVATION(REINF)-A, ELEVATION(REINF)-B, SECTION(REINF)-3]  tag qty [2]  <-- qty differs
+  OK  G   BBS T8   x45   Rebar Shape 9  tagged 2x in [ELEVATION(REINF)-A, SECTION(REINF)-1]  tag qty [45]
+  OK  H   BBS T10  x3    Rebar Shape 9  tagged 2x in [ELEVATION(REINF)-B, SECTION(REINF)-1]  tag qty [3]
+  OK  I   BBS T20  x1    26             tagged 2x in [ELEVATION(REINF)-A, SECTION(REINF)-1]  tag qty [1]
+  OK  I1  BBS T20  x1    26             tagged 3x in [ELEVATION(REINF)-A, ELEVATION(REINF)-B, SECTION(REINF)-1]  tag qty [1]
+
+Per view: sum of tag quantities (each tag = one SET of bars)  vs BBS qty
+  mark  BBS    ION(REINF)-A    ION(REINF)-B    ION(REINF)-1    ION(REINF)-2    ION(REINF)-3
+  A      60           60=60           60=60               -           60=60               -
+  A1     60           60=60           60=60               -           60=60               -
+  B     118       59+59=118               -       59+59=118               -               -
+  B1     45           45=45               -           45=45               -               -
+  C       2               -             2=2             2=2               -               -
+  C1      2               -           1+1=2               -               -               -
+  C2     16          8+8=16          8+8=16               -          8+8=16               -
+  D      14          7+7=14          7+7=14             7=7               -             7=7
+  E       4           2+2=4               -           2+2=4               -               -
+  F       4           2+2=4           2+2=4               -               -             2=2
+  G      45           45=45               -           45=45               -               -
+  H       3               -             3=3             3=3               -               -
+  I       1             1=1               -             1=1               -               -
+  I1      1             1=1             1=1             1=1               -               -
+
+CHECK: for every mark, max over views of (sum of set qty) == BBS qty, and no view exceeds it
+  OK  A   complete in: ['ELEVATION(REINF)-A', 'ELEVATION(REINF)-B', 'SECTION(REINF)-2']
+  OK  A1  complete in: ['ELEVATION(REINF)-A', 'ELEVATION(REINF)-B', 'SECTION(REINF)-2']
+  OK  B   complete in: ['ELEVATION(REINF)-A', 'SECTION(REINF)-1']
+  OK  B1  complete in: ['ELEVATION(REINF)-A', 'SECTION(REINF)-1']
+  OK  C   complete in: ['ELEVATION(REINF)-B', 'SECTION(REINF)-1']
+  OK  C1  complete in: ['ELEVATION(REINF)-B']
+  OK  C2  complete in: ['ELEVATION(REINF)-A', 'ELEVATION(REINF)-B', 'SECTION(REINF)-2']
+  OK  D   complete in: ['ELEVATION(REINF)-A', 'ELEVATION(REINF)-B']
+  OK  E   complete in: ['ELEVATION(REINF)-A', 'SECTION(REINF)-1']
+  OK  F   complete in: ['ELEVATION(REINF)-A', 'ELEVATION(REINF)-B']
+  OK  G   complete in: ['ELEVATION(REINF)-A', 'SECTION(REINF)-1']
+  OK  H   complete in: ['ELEVATION(REINF)-B', 'SECTION(REINF)-1']
+  OK  I   complete in: ['ELEVATION(REINF)-A', 'SECTION(REINF)-1']
+  OK  I1  complete in: ['ELEVATION(REINF)-A', 'ELEVATION(REINF)-B', 'SECTION(REINF)-1']
+
+Spacing combs: [('ELEVATION(REINF)-A', 'T12 @90 mm'), ('ELEVATION(REINF)-A', 'T8 @150 mm'), ('ELEVATION(REINF)-A', 'T8 @200 mm'), ('ELEVATION(REINF)-A', 'T8 U Bar @150 mm')]
+
+ALL MARKS TAGGED, DIA AGREE

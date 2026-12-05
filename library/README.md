@@ -156,8 +156,8 @@ Weight = concrete weight from the Weight Schedule. **"Rebar from"** says where t
 | PC-GF-01 (column) | M, R | 0.86 | 2139 | own |
 | PW-GF-01 | M1 M2 R S | 2.27 | 5676 | own |
 | PW-GF-02 | M1 M2 R S | 1.11 | 2784 | own |
-| PW-GF-03 | M1 M2 | 3.97 | 9928 | PW-GF-02(R) |
-| PW-GF-04 | M1 M2 | 3.98 | 9939 | PW-GF-02(R) |
+| PW-GF-03 | M1 M2 | 3.97 | 9928 | PW-GF-02(R) ⚠️ per M2 note, but can't be (3.5× volume, 10 tubes vs 3) |
+| PW-GF-04 | M1 M2 | 3.98 | 9939 | PW-GF-02(R) ⚠️ per M2 note, but can't be (3.5× volume, 10 tubes vs 3) |
 | PW-GF-05 | M1 M2 M3 R1 R2 S | 2.02 | 5054 | own |
 | PW-GF-06 | M1 M2 R S | 1.40 | 3493 | own |
 | PW-GF-07 | M1 M2 R S | 2.20 | 5490 | own |

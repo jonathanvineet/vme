@@ -1,0 +1,647 @@
+{
+ "views": [
+  {
+   "name": "ELEVATION(REINF)-A",
+   "kind": "ELEVATION (REINF)",
+   "num": "A",
+   "scale": 50,
+   "box": [
+    20.16295187857895,
+    -2824.1101834558926,
+    5485.119225334622,
+    9484.421662946437
+   ],
+   "paper": [
+    250.5477008786311,
+    155.3405477006305,
+    109.2991254691209,
+    246.1706369280467
+   ]
+  },
+  {
+   "name": "ELEVATION(REINF)-B",
+   "kind": "ELEVATION (REINF)",
+   "num": "B",
+   "scale": 50,
+   "box": [
+    5864.545485262799,
+    -2010.0000000000382,
+    9658.808084544524,
+    8409.999999999962
+   ],
+   "paper": [
+    360.2142322379783,
+    152.7374329057243,
+    75.88525198563451,
+    208.4000000000001
+   ]
+  },
+  {
+   "name": "SECTION(REINF)-1",
+   "kind": "SECTION (REINF)",
+   "num": "1",
+   "scale": 20,
+   "box": [
+    9878.361578154201,
+    20022.445891345873,
+    12073.896514251,
+    20807.88151595783
+   ],
+   "paper": [
+    457.8239018572924,
+    227.3990598048637,
+    109.7767468048399,
+    39.27178123059802
+   ]
+  },
+  {
+   "name": "SECTION(REINF)-2",
+   "kind": "SECTION (REINF)",
+   "num": "2",
+   "scale": 20,
+   "box": [
+    12209.363808775059,
+    20085.356612321913,
+    13564.03675401564,
+    20646.013626391927
+   ],
+   "paper": [
+    470.9321392865486,
+    159.7341583037979,
+    67.73364726202907,
+    28.03285070350065
+   ]
+  },
+  {
+   "name": "SECTION(REINF)-3",
+   "kind": "SECTION (REINF)",
+   "num": "3",
+   "scale": 20,
+   "box": [
+    13712.132429227,
+    20198.205557418773,
+    15193.08918134066,
+    20541.779204087226
+   ],
+   "paper": [
+    474.0892344583756,
+    108.3718033216402,
+    74.04783760568306,
+    17.17868233342257
+   ]
+  }
+ ],
+ "tags": [
+  {
+   "mark": "I1",
+   "view": "ELEVATION(REINF)-A",
+   "x": 3125,
+   "y": 8425,
+   "body": "-(1) -(T20 DOWEL BAR)",
+   "qty": 1,
+   "dia": 20,
+   "desc": "DOWEL BAR",
+   "spacing": null
+  },
+  {
+   "mark": "F",
+   "view": "ELEVATION(REINF)-A",
+   "x": 3136,
+   "y": 8176,
+   "body": "-(2) -(T16 Perimeter Bar)",
+   "qty": 2,
+   "dia": 16,
+   "desc": "Perimeter Bar",
+   "spacing": null
+  },
+  {
+   "mark": "I",
+   "view": "ELEVATION(REINF)-A",
+   "x": 124,
+   "y": 8224,
+   "body": "-(1) -(T20 DOWEL BAR)",
+   "qty": 1,
+   "dia": 20,
+   "desc": "DOWEL BAR",
+   "spacing": null
+  },
+  {
+   "mark": "E",
+   "view": "ELEVATION(REINF)-A",
+   "x": 106,
+   "y": 7957,
+   "body": "-(2) -(T16 Perimeter Bar)",
+   "qty": 2,
+   "dia": 16,
+   "desc": "Perimeter Bar",
+   "spacing": null
+  },
+  {
+   "mark": "G",
+   "view": "ELEVATION(REINF)-A",
+   "x": 4927,
+   "y": 7597,
+   "body": "-(45) -(T8)",
+   "qty": 45,
+   "dia": 8,
+   "desc": "",
+   "spacing": null
+  },
+  {
+   "mark": "B1",
+   "view": "ELEVATION(REINF)-A",
+   "x": 344,
+   "y": -2535,
+   "body": "-(45) -(T8)",
+   "qty": 45,
+   "dia": 8,
+   "desc": "",
+   "spacing": null
+  },
+  {
+   "mark": "F",
+   "view": "ELEVATION(REINF)-A",
+   "x": 3136,
+   "y": -1548,
+   "body": "-(2) -(T16 Perimeter Bar)",
+   "qty": 2,
+   "dia": 16,
+   "desc": "Perimeter Bar",
+   "spacing": null
+  },
+  {
+   "mark": "B",
+   "view": "ELEVATION(REINF)-A",
+   "x": 5302,
+   "y": 7698,
+   "body": "-(59) -(T8 U Bar)",
+   "qty": 59,
+   "dia": 8,
+   "desc": "U Bar",
+   "spacing": null
+  },
+  {
+   "mark": "B",
+   "view": "ELEVATION(REINF)-A",
+   "x": 5303,
+   "y": -2743,
+   "body": "-(59) -(T8 U Bar)",
+   "qty": 59,
+   "dia": 8,
+   "desc": "U Bar",
+   "spacing": null
+  },
+  {
+   "mark": "A",
+   "view": "ELEVATION(REINF)-A",
+   "x": 4216,
+   "y": 3842,
+   "body": "-(60) -(T8)",
+   "qty": 60,
+   "dia": 8,
+   "desc": "",
+   "spacing": null
+  },
+  {
+   "mark": "A1",
+   "view": "ELEVATION(REINF)-A",
+   "x": 4480,
+   "y": 3815,
+   "body": "-(60) -(T8)",
+   "qty": 60,
+   "dia": 8,
+   "desc": "",
+   "spacing": null
+  },
+  {
+   "mark": "C2",
+   "view": "ELEVATION(REINF)-A",
+   "x": 2971,
+   "y": -2157,
+   "body": "-(8) -(T12)",
+   "qty": 8,
+   "dia": 12,
+   "desc": "",
+   "spacing": null
+  },
+  {
+   "mark": "C2",
+   "view": "ELEVATION(REINF)-A",
+   "x": 902,
+   "y": -2157,
+   "body": "-(8) -(T12)",
+   "qty": 8,
+   "dia": 12,
+   "desc": "",
+   "spacing": null
+  },
+  {
+   "mark": "D",
+   "view": "ELEVATION(REINF)-A",
+   "x": 3004,
+   "y": -2494,
+   "body": "-(7) -(T12)",
+   "qty": 7,
+   "dia": 12,
+   "desc": "",
+   "spacing": null
+  },
+  {
+   "mark": "D",
+   "view": "ELEVATION(REINF)-A",
+   "x": 3015,
+   "y": 9179,
+   "body": "-(7) -(T12)",
+   "qty": 7,
+   "dia": 12,
+   "desc": "",
+   "spacing": null
+  },
+  {
+   "mark": "E",
+   "view": "ELEVATION(REINF)-A",
+   "x": 3133,
+   "y": 7924,
+   "body": "-(2) -(T16 Perimeter Bar)",
+   "qty": 2,
+   "dia": 16,
+   "desc": "Perimeter Bar",
+   "spacing": null
+  },
+  {
+   "mark": "I1",
+   "view": "ELEVATION(REINF)-B",
+   "x": 8014,
+   "y": 7974,
+   "body": "-(1) -(T20 DOWEL BAR)",
+   "qty": 1,
+   "dia": 20,
+   "desc": "DOWEL BAR",
+   "spacing": null
+  },
+  {
+   "mark": "D",
+   "view": "ELEVATION(REINF)-B",
+   "x": 8010,
+   "y": 7700,
+   "body": "-(7) -(T12)",
+   "qty": 7,
+   "dia": 12,
+   "desc": "",
+   "spacing": null
+  },
+  {
+   "mark": "F",
+   "view": "ELEVATION(REINF)-B",
+   "x": 8024,
+   "y": 7458,
+   "body": "-(2) -(T16 Perimeter Bar)",
+   "qty": 2,
+   "dia": 16,
+   "desc": "Perimeter Bar",
+   "spacing": null
+  },
+  {
+   "mark": "C",
+   "view": "ELEVATION(REINF)-B",
+   "x": 5963,
+   "y": 7667,
+   "body": "-(2) -(T12)",
+   "qty": 2,
+   "dia": 12,
+   "desc": "",
+   "spacing": null
+  },
+  {
+   "mark": "C1",
+   "view": "ELEVATION(REINF)-B",
+   "x": 5937,
+   "y": 6945,
+   "body": "-(1) -(T12)",
+   "qty": 1,
+   "dia": 12,
+   "desc": "",
+   "spacing": null
+  },
+  {
+   "mark": "H",
+   "view": "ELEVATION(REINF)-B",
+   "x": 5958,
+   "y": 7301,
+   "body": "-(3)-T10@200 mm",
+   "qty": 3,
+   "dia": 10,
+   "desc": "",
+   "spacing": 200
+  },
+  {
+   "mark": "C1",
+   "view": "ELEVATION(REINF)-B",
+   "x": 7987,
+   "y": 7191,
+   "body": "-(1) -(T12)",
+   "qty": 1,
+   "dia": 12,
+   "desc": "",
+   "spacing": null
+  },
+  {
+   "mark": "C2",
+   "view": "ELEVATION(REINF)-B",
+   "x": 7977,
+   "y": 6239,
+   "body": "-(8)-T12@90 mm",
+   "qty": 8,
+   "dia": 12,
+   "desc": "",
+   "spacing": 90
+  },
+  {
+   "mark": "C2",
+   "view": "ELEVATION(REINF)-B",
+   "x": 5926,
+   "y": 6239,
+   "body": "-(8)-T12@90 mm",
+   "qty": 8,
+   "dia": 12,
+   "desc": "",
+   "spacing": 90
+  },
+  {
+   "mark": "A1",
+   "view": "ELEVATION(REINF)-B",
+   "x": 7986,
+   "y": 5700,
+   "body": "-(60)-T8@150 mm",
+   "qty": 60,
+   "dia": 8,
+   "desc": "",
+   "spacing": 150
+  },
+  {
+   "mark": "A",
+   "view": "ELEVATION(REINF)-B",
+   "x": 5941,
+   "y": 5700,
+   "body": "-(60)-T8@150 mm",
+   "qty": 60,
+   "dia": 8,
+   "desc": "",
+   "spacing": 150
+  },
+  {
+   "mark": "D",
+   "view": "ELEVATION(REINF)-B",
+   "x": 8010,
+   "y": -1482,
+   "body": "-(7) -(T12)",
+   "qty": 7,
+   "dia": 12,
+   "desc": "",
+   "spacing": null
+  },
+  {
+   "mark": "F",
+   "view": "ELEVATION(REINF)-B",
+   "x": 8024,
+   "y": -966,
+   "body": "-(2) -(T16 Perimeter Bar)",
+   "qty": 2,
+   "dia": 16,
+   "desc": "Perimeter Bar",
+   "spacing": null
+  },
+  {
+   "mark": "E",
+   "view": "SECTION(REINF)-1",
+   "x": 11410,
+   "y": 20527,
+   "body": "-(2) -(T16 Perimeter Bar)",
+   "qty": 2,
+   "dia": 16,
+   "desc": "Perimeter Bar",
+   "spacing": null
+  },
+  {
+   "mark": "I1",
+   "view": "SECTION(REINF)-1",
+   "x": 11406,
+   "y": 20629,
+   "body": "-(1) -(T20 DOWEL BAR)",
+   "qty": 1,
+   "dia": 20,
+   "desc": "DOWEL BAR",
+   "spacing": null
+  },
+  {
+   "mark": "D",
+   "view": "SECTION(REINF)-1",
+   "x": 11405,
+   "y": 20737,
+   "body": "-(7)-T12@90 mm",
+   "qty": 7,
+   "dia": 12,
+   "desc": "",
+   "spacing": 90
+  },
+  {
+   "mark": "B",
+   "view": "SECTION(REINF)-1",
+   "x": 11408,
+   "y": 20380,
+   "body": "-(59)-T8 U Bar@150 mm",
+   "qty": 59,
+   "dia": 8,
+   "desc": "U Bar",
+   "spacing": 150
+  },
+  {
+   "mark": "G",
+   "view": "SECTION(REINF)-1",
+   "x": 11405,
+   "y": 20216,
+   "body": "-(45)-T8@200 mm",
+   "qty": 45,
+   "dia": 8,
+   "desc": "",
+   "spacing": 200
+  },
+  {
+   "mark": "B1",
+   "view": "SECTION(REINF)-1",
+   "x": 9900,
+   "y": 20363,
+   "body": "-(45)-T8@200 mm",
+   "qty": 45,
+   "dia": 8,
+   "desc": "",
+   "spacing": 200
+  },
+  {
+   "mark": "B",
+   "view": "SECTION(REINF)-1",
+   "x": 9911,
+   "y": 20527,
+   "body": "-(59)-T8 U Bar@150 mm",
+   "qty": 59,
+   "dia": 8,
+   "desc": "U Bar",
+   "spacing": 150
+  },
+  {
+   "mark": "E",
+   "view": "SECTION(REINF)-1",
+   "x": 9913,
+   "y": 20654,
+   "body": "-(2) -(T16 Perimeter Bar)",
+   "qty": 2,
+   "dia": 16,
+   "desc": "Perimeter Bar",
+   "spacing": null
+  },
+  {
+   "mark": "I",
+   "view": "SECTION(REINF)-1",
+   "x": 9920,
+   "y": 20781,
+   "body": "-(1) -(T20 DOWEL BAR)",
+   "qty": 1,
+   "dia": 20,
+   "desc": "DOWEL BAR",
+   "spacing": null
+  },
+  {
+   "mark": "C",
+   "view": "SECTION(REINF)-1",
+   "x": 11406,
+   "y": 20095,
+   "body": "-(2) -(T12)",
+   "qty": 2,
+   "dia": 12,
+   "desc": "",
+   "spacing": null
+  },
+  {
+   "mark": "H",
+   "view": "SECTION(REINF)-1",
+   "x": 9907,
+   "y": 20225,
+   "body": "-(3)-T10@200 mm",
+   "qty": 3,
+   "dia": 10,
+   "desc": "",
+   "spacing": 200
+  },
+  {
+   "mark": "A1",
+   "view": "SECTION(REINF)-2",
+   "x": 13034,
+   "y": 20517,
+   "body": "-(60)-T8@150 mm",
+   "qty": 60,
+   "dia": 8,
+   "desc": "",
+   "spacing": 150
+  },
+  {
+   "mark": "C2",
+   "view": "SECTION(REINF)-2",
+   "x": 13030,
+   "y": 20619,
+   "body": "-(8)-T12@90 mm",
+   "qty": 8,
+   "dia": 12,
+   "desc": "",
+   "spacing": 90
+  },
+  {
+   "mark": "A",
+   "view": "SECTION(REINF)-2",
+   "x": 13044,
+   "y": 20259,
+   "body": "-(60)-T8@150 mm",
+   "qty": 60,
+   "dia": 8,
+   "desc": "",
+   "spacing": 150
+  },
+  {
+   "mark": "C2",
+   "view": "SECTION(REINF)-2",
+   "x": 13030,
+   "y": 20158,
+   "body": "-(8)-T12@90 mm",
+   "qty": 8,
+   "dia": 12,
+   "desc": "",
+   "spacing": 90
+  },
+  {
+   "mark": "D",
+   "view": "SECTION(REINF)-3",
+   "x": 14533,
+   "y": 20515,
+   "body": "-(7)-T12@90 mm",
+   "qty": 7,
+   "dia": 12,
+   "desc": "",
+   "spacing": 90
+  },
+  {
+   "mark": "F",
+   "view": "SECTION(REINF)-3",
+   "x": 14539,
+   "y": 20271,
+   "body": "-(2) -(T16 Perimeter Bar)",
+   "qty": 2,
+   "dia": 16,
+   "desc": "Perimeter Bar",
+   "spacing": null
+  }
+ ],
+ "combs": [
+  {
+   "t": "T8 @200 mm",
+   "view": "ELEVATION(REINF)-A",
+   "x": 4752,
+   "y": 3030
+  },
+  {
+   "t": "T8 @200 mm",
+   "view": "ELEVATION(REINF)-A",
+   "x": 176,
+   "y": 3537
+  },
+  {
+   "t": "T8 U Bar @150 mm",
+   "view": "ELEVATION(REINF)-A",
+   "x": 5106,
+   "y": 2765
+  },
+  {
+   "t": "T8 @150 mm",
+   "view": "ELEVATION(REINF)-A",
+   "x": 3801,
+   "y": 2903
+  },
+  {
+   "t": "T12 @90 mm",
+   "view": "ELEVATION(REINF)-A",
+   "x": 1854,
+   "y": -1989
+  },
+  {
+   "t": "T12 @90 mm",
+   "view": "ELEVATION(REINF)-A",
+   "x": 1879,
+   "y": -2340
+  },
+  {
+   "t": "T12 @90 mm",
+   "view": "ELEVATION(REINF)-A",
+   "x": 1880,
+   "y": 9332
+  }
+ ],
+ "orphan": []
+}
