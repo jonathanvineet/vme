@@ -62,3 +62,6 @@ Overlap = (d1+d2)/2 − centre-line distance, sampled every 3 mm. 540 bar pairs 
 | F × L, F × I | 2 | 4.9–12.4 | F caps vs the T20 dowels |
 
 These are in the company's Revit model (drawn positions); I'm not moving bars to hide them. On site the fixer shifts a bar by ~10 mm. They don't change any count, length or weight.
+
+## Code change (during PW-GF-02, 2026-12-05)
+`build3d.py` is generic now: `python3 build3d.py PW-GF-01 out/PW-GF-01/bbs.json out/PW-GF-01`, with element data in `el_pwgf01.py`. Output is unchanged apart from the result lines. Those are now split into **TALLY** (count, length, weight: ✅ all pass) and **GEOMETRY FINDINGS** ⚠️ (B1, F, H: the tube clashes above). B1 and the corbel bars C / J are allowed to project, as before.

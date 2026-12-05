@@ -28,15 +28,20 @@ def densify(pts):
 def main():
     out = sys.argv[1]
     bars = json.load(open(f"{out}/bars3d.json"))
+    nb = len(bars)
+    try:  # anchor plates (point clouds) from the element module; checked against bars only
+        bars += json.load(open(f"{out}/inserts3d.json"))
+    except FileNotFoundError:
+        pass
     P, ID = [], []
     for i, b in enumerate(bars):
-        for p in densify(b["pts"]):
+        for p in (b["pts"] if i >= nb else densify(b["pts"])):
             P.append(p)
             ID.append(i)
     P, ID = np.array(P), np.array(ID)
     dia = np.array([b["dia"] for b in bars])
     pairs = cKDTree(P).query_pairs(r=20.5, output_type="ndarray")
-    pairs = pairs[ID[pairs[:, 0]] != ID[pairs[:, 1]]]
+    pairs = pairs[(ID[pairs[:, 0]] != ID[pairs[:, 1]]) & ((ID[pairs[:, 0]] < nb) | (ID[pairs[:, 1]] < nb))]
     i, j = ID[pairs[:, 0]], ID[pairs[:, 1]]
     dist = np.linalg.norm(P[pairs[:, 0]] - P[pairs[:, 1]], axis=1)
     ov = (dia[i] + dia[j]) / 2 - dist

@@ -4,20 +4,21 @@ mark dia     qty  BBS L     3D L min..max  len  BBS kg   3D kg min cover out mm/
 A    T8   62/62    1175   1174.0..  1174.0   OK   28.78   28.76      22.0          0            0  ✅
 A1   T8   61/61    1250   1250.0..  1250.0   OK   30.13   30.13      26.0          0            0  ✅
 B    T8  122/122    900    893.1..   893.1   OK   43.38   43.05      30.0          0            0  ✅
-B1   T8   92/92     950    940.8..   940.8   OK   34.53   34.20        --        129           10  ✅
+B1   T8   92/92     950    940.8..   940.8   OK   34.53   34.20        --        129           10  ✅ ⚠️
 C    T8    7/7      875    865.4..   865.4   OK    2.42    2.39        --        416            0  ✅
 D    T10   3/3     1425   1419.7..  1419.7   OK    2.64    2.63      25.0          0            0  ✅
 E    T12  15/15    9000   8995.0..  8995.0   OK  120.01  119.94      19.1          0            0  ✅
 E1   T12  14/14    9050   9035.0..  9035.0   OK  112.63  112.44      24.0          0            0  ✅
-F    T12  27/27    1300   1278.2..  1278.2   OK   31.20   30.68      28.0          0            3  ✅
+F    T12  27/27    1300   1278.2..  1278.2   OK   31.20   30.68      28.0          0            3  ✅ ⚠️
 G    T16   4/4     9000   8995.0..  8995.0   OK   56.89   56.86      22.0          0            0  ✅
-H    T16   4/4     2675   2673.1..  2674.3   OK   16.91   16.90      38.2          0            2  ✅
+H    T16   4/4     2675   2673.1..  2674.3   OK   16.91   16.90      38.2          0            2  ✅ ⚠️
 I    T20   3/3     1700   1680.0..  1680.0   OK   12.59   12.45        --        710            0  ✅
 J    T20   2/2     1575   1551.3..  1551.3   OK    7.78    7.66        --        230            0  ✅
 K    T20   3/3     2450   2443.3..  2443.3   OK   18.15   18.10      25.0          0            0  ✅
 L    T20   2/2     9750   9749.9..  9749.9   OK   48.15   48.15        --        710            0  ✅
 
 TOTAL bars 421 (BBS 421) | BBS length 735300 mm (BBS 735300) | weight from BBS lengths 566.19 kg (BBS 566.19) | weight of the 3D centre-lines 564.33 kg
-RESULT: ALL MARKS PASS ✅
+TALLY (count, length, weight vs BBS): ALL MARKS PASS ✅
+GEOMETRY FINDINGS ⚠️ (drawn positions: bar outside the concrete, cover < 0, in a tube or pocket): B1 F H
 
-columns: 'out mm/bar' = centre-line length outside the concrete (allowed only for projecting marks B1 C I L J); 'bars in tube' = bars whose surface enters a dowel tube (tube Z centre 100 assumed); 'min cover' = concrete surface to bar surface, mm (non-projecting marks)
+columns: 'out mm/bar' = centre-line length outside the concrete (allowed only for projecting marks B1 C I J L); 'bars in tube' = bars whose surface enters a dowel tube; 'min cover' = concrete surface to bar surface, mm (non-projecting marks)

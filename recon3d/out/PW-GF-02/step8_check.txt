@@ -1,0 +1,23 @@
+Step 8 - PW-GF-02 3D tally (centre-line length vs BBS; pass if BBS-25 < L <= BBS)
+
+mark dia     qty  BBS L     3D L min..max  len  BBS kg   3D kg min cover out mm/bar bars in tube in pocket
+A    T8   60/60     600    583.9..   583.9   OK   14.22   13.84      -2.9        121            0         0  ✅ ⚠️
+A1   T8   60/60     625    620.0..   620.0   OK   14.82   14.70      15.0          0            0         0  ✅
+B    T8  118/118    900    893.1..   893.1   OK   41.96   41.64      -2.5        130            0         0  ✅ ⚠️
+B1   T8   45/45     950    940.8..   940.8   OK   16.89   16.73        --        129            5        15  ✅ ⚠️
+C    T12   2/2      425    410.0..   410.0   OK    0.76    0.73      18.9          0            0         0  ✅
+C1   T12   2/2      600    580.0..   580.0   OK    1.07    1.03      24.0          0            0         0  ✅
+C2   T12  16/16    8800   8800.0..  8800.0   OK  125.16  125.16      -2.9          0            0         1  ✅ ⚠️
+D    T12  14/14    1300   1278.2..  1278.2   OK   16.18   15.91      -4.0          0            2         2  ✅ ⚠️
+E    T16   4/4     8800   8800.0..  8800.0   OK   55.63   55.63       7.0          0            0         0  ✅
+F    T16   4/4     2100   2084.4..  2084.4   OK   13.27   13.18      16.1          0            2         0  ✅ ⚠️
+G    T8   45/45    1100   1079.6..  1079.6   OK   19.56   19.19        --        130            5        13  ✅ ⚠️
+H    T10   3/3     1850   1838.2..  1838.2   OK    3.43    3.40      21.1          0            0         0  ✅
+I    T20   1/1     9000   8998.6..  8998.6   OK   22.22   22.22        --        160            0         0  ✅
+I1   T20   1/1     9800   9780.6..  9780.6   OK   24.20   24.15        --        941            0         0  ✅
+
+TOTAL bars 375 (BBS 375) | BBS length 500950 mm (BBS 500950) | weight from BBS lengths 369.37 kg (BBS 369.35) | weight of the 3D centre-lines 367.51 kg
+TALLY (count, length, weight vs BBS): ALL MARKS PASS ✅
+GEOMETRY FINDINGS ⚠️ (drawn positions: bar outside the concrete, cover < 0, in a tube or pocket): A B B1 C2 D F G
+
+columns: 'out mm/bar' = centre-line length outside the concrete (allowed only for projecting marks B1 G I I1); 'bars in tube' = bars whose surface enters a dowel tube; 'min cover' = concrete surface to bar surface, mm (non-projecting marks); 'in pocket' = bars whose surface enters a shear-key pocket
