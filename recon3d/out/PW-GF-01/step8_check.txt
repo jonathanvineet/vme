@@ -15,9 +15,9 @@ H    T16   4/4     2675   2673.1..  2674.3   OK   16.91   16.90      38.2       
 I    T20   3/3     1700   1680.0..  1680.0   OK   12.59   12.45        --        710            0  ✅
 J    T20   2/2     1575   1551.3..  1551.3   OK    7.78    7.66        --        230            0  ✅
 K    T20   3/3     2450   2443.3..  2443.3   OK   18.15   18.10      25.0          0            0  ✅
-L    T20   2/2     9750   9741.9..  9741.9   OK   48.15   48.11        --        710            0  ✅
+L    T20   2/2     9750   9749.9..  9749.9   OK   48.15   48.15        --        710            0  ✅
 
-TOTAL bars 421 (BBS 421) | BBS length 735300 mm (BBS 735300) | weight from BBS lengths 566.19 kg (BBS 566.19) | weight of the 3D centre-lines 564.29 kg
+TOTAL bars 421 (BBS 421) | BBS length 735300 mm (BBS 735300) | weight from BBS lengths 566.19 kg (BBS 566.19) | weight of the 3D centre-lines 564.33 kg
 RESULT: ALL MARKS PASS ✅
 
 columns: 'out mm/bar' = centre-line length outside the concrete (allowed only for projecting marks B1 C I L J); 'bars in tube' = bars whose surface enters a dowel tube (tube Z centre 100 assumed); 'min cover' = concrete surface to bar surface, mm (non-projecting marks)

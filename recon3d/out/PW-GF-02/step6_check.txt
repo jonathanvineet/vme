@@ -1,0 +1,16 @@
+Step 6 PW-GF-02 concrete (mm³ → m³)
+
+feature                                    geometry                                           n         m³
+Prism (Section 1 profile x 8860)           125100 mm² × 8860                                  1  +1.108386
+Corbel (LEDGE)                             X 0-460 × Y 8455-8820 × Z -150-0                   1  +0.025185
+Side shear keys, left notch face X 40      Z 20-100, Y 175 … 8546                            15  -0.003687
+Shear keys in the rebate floor Z 40        X 505-585, same Y                                 15  -0.003687
+Bottom shear-key pockets                   X 85-215 / 275-405, 130×75 → 110×55, 25 deep       2  -0.000392
+Dowel tubes N4 Ø60 at X 150 / 340          Y 25 → 1060 (above the pocket)                     2  -0.005853
+Dowel tube N4 Ø60 at X 530                 Y 0 → 1060 (no pocket)                             1  -0.002997
+Groove on MF face                          Y 5045-5085, 10 deep, 40 → 20                      1  -0.000201
+MF-face recesses Ø300 × 15                 (X 438.9, Y 2084.8), (X 311.1, Y 4084.8)           2  -0.002121
+
+TOTAL                                                                                             1.114633
+TARGET 2783.54 kg / 2500                                                                          1.113416
+RESIDUAL                                                                                         +0.001217  (+3.04 kg, +0.109 %)

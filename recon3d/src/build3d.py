@@ -128,10 +128,10 @@ def bars():
     #    (Z,Y): (122.3,5514)(122.3,4620)(-205,4620)(-205,4440)(149.3,4440)(149.3,5265)  (S1 arcs)
     for x in (562.1, 653.6, 745.1):
         add("K", 20, 80, [(x, y, z) for z, y in ((122.3, 5514), (122.3, 4620), (-205, 4620), (-205, 4440), (149.3, 4440), (149.3, 5265))])
-    # L  T20 shape 26 crank, R 80, Z 100. lower leg X 210 (1100) from Y 38, crank 60 over 360, upper leg X 150 (1160) to Y 9775.
+    # L  T20 shape 26 crank, R 80, Z 100. lower leg X 210 (1100) from Y 30 (drawn line starts at 38 only because bar A at Y 34 hides 30-38; cover 30), crank 60 over 360, upper leg X 150 (1160) to Y 9775.
     #    corner Y 1154.6 / 1514.6 from the straight ends 1148 / 1521 + tangent 6.6
     for xl, xu in ((210, 150), (1100, 1160)):
-        add("L", 20, 80, [(xl, 38, 100), (xl, 1154.6, 100), (xu, 1514.6, 100), (xu, 9775, 100)])
+        add("L", 20, 80, [(xl, 30, 100), (xl, 1154.6, 100), (xu, 1514.6, 100), (xu, 9775, 100)])
     return B
 
 
