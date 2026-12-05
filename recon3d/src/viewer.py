@@ -96,7 +96,7 @@ label{display:flex;align-items:center;gap:6px;margin-top:10px;color:var(--mute)}
   <div class="tot" id="tot"></div>
   <table id="tbl"><thead><tr><th>Mark</th><th>Bar</th><th>Qty</th><th>BBS L</th><th>3D L</th><th>kg</th></tr></thead><tbody></tbody></table>
   <div class="row"><button id="all">All</button><button id="none">None</button><button id="clash">Clashes</button></div>
-  <div class="row"><button data-v="iso" class="view">3D</button><button data-v="front" class="view">Elevation A</button><button data-v="side" class="view">Section 1</button><button data-v="top" class="view">Top</button><button data-v="corbel" class="view">Corbel</button><button data-v="bottom" class="view">Bottom</button></div>
+  <div class="row"><button data-v="iso" class="view">3D</button><button data-v="front" class="view">Elevation A</button><button data-v="side" class="view">Section 1</button><button data-v="top" class="view">Top</button><button data-v="corbel" class="view">Corbel</button><button data-v="bottom" class="view">Bottom</button><button data-v="edge" class="view">Edge close-up</button></div>
   <label>Concrete <input type="range" id="op" min="0" max="0.8" step="0.05" value="0.18"></label>
   <label><input type="checkbox" id="ins" checked> Anchors, tubes, pockets</label>
 </div>
@@ -129,7 +129,7 @@ const mats={};for(const m in COL)mats[m]=new THREE.MeshStandardMaterial({color:C
 D.bars.forEach((b,i)=>{
   const path=new THREE.CurvePath();
   for(let k=0;k<b.p.length-1;k++)path.add(new THREE.LineCurve3(new THREE.Vector3(...b.p[k]),new THREE.Vector3(...b.p[k+1])));
-  const g=new THREE.TubeGeometry(path,Math.max(1,b.p.length-1),b.d/2,8,false);
+  const g=new THREE.TubeGeometry(path,Math.max(1,b.p.length-1),b.d/2,16,false);
   const mesh=new THREE.Mesh(g,mats[b.m]);mesh.userData={i,...b};groups[b.m].add(mesh);barMeshes.push(mesh);
 });
 
@@ -202,7 +202,7 @@ canvas.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e
 const C=new THREE.Vector3(655,4550,0);
 // cameras: front = from the corbel side (Z<0 in drawing) like Elevation A; side = like Section 1 (corbel on the left); top = like Section 4
 const V={iso:[[-9500,10500,15500],new THREE.Vector3(655,4800,0)],front:[[655,4800,19000],new THREE.Vector3(655,4800,0)],side:[[20000,4800,-100],new THREE.Vector3(655,4800,-100)],top:[[655,15000,-101],new THREE.Vector3(655,9100,-100)],
-  corbel:[[-1300,5300,2300],new THREE.Vector3(655,4600,0)],bottom:[[-1600,-900,1900],new THREE.Vector3(655,500,-100)]};
+  edge:[[-420,1950,520],new THREE.Vector3(110,1570,-100)],corbel:[[-1300,5300,2300],new THREE.Vector3(655,4600,0)],bottom:[[-1600,-900,1900],new THREE.Vector3(655,500,-100)]};
 function go(v){const[p,t]=V[v];cam.position.set(...p);ctl.target.copy(t);cam.up.set(0,1,0);if(v==='top')cam.up.set(0,0,-1);ctl.update();
   document.querySelectorAll('.view').forEach(b=>b.classList.toggle('on',b.dataset.v===v));}
 document.querySelectorAll('.view').forEach(b=>b.onclick=()=>go(b.dataset.v));

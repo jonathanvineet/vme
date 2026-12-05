@@ -46,7 +46,7 @@ def fillet(corners, R, step=10.0):
             continue
         A, B, C, n, u1, th = t
         pts += sample_poly([pts[-1], A], step)[1:]
-        k = max(2, int(R * th / step))
+        k = max(6, int(math.ceil(R * th / 3.0)))  # arcs: <= 3 mm chords (sagitta < 0.05 mm) so bends render true
         pts += [C + R * (-n * math.cos(f) + u1 * math.sin(f)) for f in np.linspace(0, th, k + 1)[1:]]
     pts += sample_poly([pts[-1], P[-1]], step)[1:]
     return L, pts
