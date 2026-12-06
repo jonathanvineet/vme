@@ -6,6 +6,7 @@ from shapely.geometry import Point, Polygon
 
 from build3d import spread
 
+KEY = "01_PW-GF-01"  # file prefix in out/model/
 TITLE = "PW-GF-01"
 
 

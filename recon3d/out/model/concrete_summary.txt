@@ -1,9 +1,9 @@
 01_PC-GF-01    ❌ no elevation / plan section found
-01_PW-GF-01    ❌ no elevation / plan section found
+01_PW-GF-01      1310× 9095×200  corbels 1 tubes 5  vol 2.2624  target 2.2704  resid -0.0080 m³ (-0.35 %)   
 01_PW-GF-02       680× 8860×200  corbels 1 tubes 3  vol 1.1245  target 1.1134  resid +0.0111 m³ (+1.00 %)   
 01_PW-GF-03      2210× 9095×200  corbels 1 tubes 10  vol 3.9945  target 3.9710  resid +0.0235 m³ (+0.59 %)   
 01_PW-GF-04      2210× 9095×200  corbels 1 tubes 10  vol 4.0397  target 3.9758  resid +0.0639 m³ (+1.61 %)   
-01_PW-GF-05      1475× 5095×400  corbels 0 tubes 9  vol 2.0656  target 2.0215  resid +0.0441 m³ (+2.18 %)   
+01_PW-GF-05      1475× 5095×400  corbels 0 tubes 8  vol 2.0685  target 2.0215  resid +0.0471 m³ (+2.33 %)   
 01_PW-GF-06      1180× 5095×400  corbels 0 tubes 3  vol 1.3861  target 1.3972  resid -0.0110 m³ (-0.79 %)   
 01_PW-GF-07      2154× 5095×200  corbels 1 tubes 3  vol 2.2173  target 2.1961  resid +0.0212 m³ (+0.97 %)   
 01_PW-GF-08      2155× 5095×400  corbels 2 tubes 7  vol 2.3634  target 2.4386  resid -0.0752 m³ (-3.08 %)   

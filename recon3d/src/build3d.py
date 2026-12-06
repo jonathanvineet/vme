@@ -5,7 +5,7 @@ Every bar = list of SHARP corner points of its centre-line + centre-line bend ra
 Length = sum(segments) - sum(2 R tan(theta/2)) + sum(R theta)  (exact for a filleted polyline).
 All positions come from the drawing (notes/04, 07, this file's comments). Nothing is fitted to the BBS.
 
-usage: python3 build3d.py <element e.g. PW-GF-02> <bbs.json> <out_dir>
+usage: python3 build3d.py <element e.g. PW-GF-02> <bbs.json> <out_dir>   (writes <out_dir>/<KEY>.step8_check.txt, .bars3d.json, .inserts3d.json)
 """
 import importlib
 import json
@@ -138,9 +138,9 @@ def main():
     w(f"\ncolumns: 'out mm/bar' = centre-line length outside the concrete (allowed only for projecting marks {' '.join(sorted(PROJECTING))});"
       " 'bars in tube' = bars whose surface enters a dowel tube; 'min cover' = concrete surface to bar surface, mm (non-projecting marks)"
       + ("; 'in pocket' = bars whose surface enters a shear-key pocket" if in_pocket else ""))
-    open(f"{out}/step8_check.txt", "w").write("\n".join(rep) + "\n")
-    json.dump(geo, open(f"{out}/bars3d.json", "w"))
-    json.dump(E.INSERTS, open(f"{out}/inserts3d.json", "w"))
+    open(f"{out}/{E.KEY}.step8_check.txt", "w").write("\n".join(rep) + "\n")
+    json.dump(geo, open(f"{out}/{E.KEY}.bars3d.json", "w"))
+    json.dump(E.INSERTS, open(f"{out}/{E.KEY}.inserts3d.json", "w"))
 
 
 if __name__ == "__main__":

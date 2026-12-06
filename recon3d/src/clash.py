@@ -2,7 +2,7 @@
 
 Two bars clash where their surfaces overlap: centre-line distance < (d1 + d2) / 2.
 overlap = (d1 + d2) / 2 - distance.  > TOL = real clash; 0..TOL = touching (normal tying contact / Revit rounding).
-usage: python3 clash.py <out_dir>   -> <out_dir>/clashes.json, prints a summary
+usage: python3 clash.py <out_dir> <KEY>   -> <out_dir>/<KEY>.clashes.json, prints a summary
 """
 import collections
 import json
@@ -26,11 +26,11 @@ def densify(pts):
 
 
 def main():
-    out = sys.argv[1]
-    bars = json.load(open(f"{out}/bars3d.json"))
+    out, KEY = sys.argv[1], sys.argv[2]  # usage: clash.py <out_dir> <KEY e.g. 01_PW-GF-02>
+    bars = json.load(open(f"{out}/{KEY}.bars3d.json"))
     nb = len(bars)
     try:  # anchor plates (point clouds) from the element module; checked against bars only
-        bars += json.load(open(f"{out}/inserts3d.json"))
+        bars += json.load(open(f"{out}/{KEY}.inserts3d.json"))
     except FileNotFoundError:
         pass
     P, ID = [], []
@@ -54,7 +54,7 @@ def main():
     rows = []
     for (a, b), (o, p) in worst.items():
         rows.append(dict(a=int(a), b=int(b), ma=bars[a]["mark"], mb=bars[b]["mark"], overlap=round(o, 1), at=[round(v, 1) for v in p]))
-    json.dump(rows, open(f"{out}/clashes.json", "w"))
+    json.dump(rows, open(f"{out}/{KEY}.clashes.json", "w"))
     S = collections.defaultdict(lambda: [0, 0, 0.0])
     for r in rows:
         k = tuple(sorted((r["ma"], r["mb"])))

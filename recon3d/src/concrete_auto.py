@@ -147,7 +147,7 @@ def corbels(ev, sv):
             b = bbox.extents(e.virtual_entities())
             c = b.center
             if bx[0] <= c.x <= bx[2] and bx[1] <= c.y <= bx[3]:
-                r.append((b.extmin.x - v["org"][0], b.extmin.y - v["org"][1], b.extmax.x - v["org"][0], b.extmax.y - v["org"][1]))
+                r.append((b.extmin.x - v["org"][0], b.extmin.y - v["org"][1], b.extmax.x - v["org"][0], b.extmax.y - v["org"][1], id(v)))
         return r
     def lines(v):  # corbels drawn as S-BEAM linework (PW-GF-01) instead of a block
         sg = segs(v["ms"], v["box"], "S-BEAM")
@@ -160,14 +160,14 @@ def corbels(ev, sv):
             sh = Polygon(g.exterior).buffer(-3, join_style=2)
             if not sh.is_empty and sh.area > 2000:
                 x0, y0, x1, y1 = sh.bounds
-                r.append((x0 - ox, y0 - oy, x1 - ox, y1 - oy))
+                r.append((x0 - ox, y0 - oy, x1 - ox, y1 - oy, id(v)))
         return r
     E = inst(ev) or lines(ev)
     S = [s for v in sv for s in (inst(v) or lines(v))]
-    for x0, y0, x1, y1 in E:
+    for x0, y0, x1, y1, _ in E:
         m = [s for s in S if abs(s[1] - y0) < 2 and abs(s[3] - y1) < 2]
         if m:
-            out.append(dict(x0=x0, x1=x1, y0=y0, y1=y1, z0=m[0][0], z1=m[0][2]))
+            out.append(dict(x0=x0, x1=x1, y0=y0, y1=y1, z0=m[0][0], z1=m[0][2], view=m[0][4]))
         else:
             out.append(dict(x0=x0, x1=x1, y0=y0, y1=y1, z0=None, z1=None))
     return out
@@ -188,7 +188,9 @@ def tubes(ev):
     for i, a in enumerate(vl):
         for j, b in enumerate(vl):
             if j > i and i not in used and j not in used and 45 < b[0] - a[0] < 65 and abs(a[2] - b[2]) < 2:
-                out.append(dict(x=(a[0] + b[0]) / 2, d=round(b[0] - a[0]), y0=max(a[1], b[1]), y1=a[2]))
+                x = (a[0] + b[0]) / 2
+                if all(abs(x - o["x"]) > 5 for o in out):  # Revit often draws the hidden edge twice
+                    out.append(dict(x=x, d=round(b[0] - a[0]), y0=max(a[1], b[1]), y1=a[2]))
                 used |= {i, j}
     return out
 
@@ -228,7 +230,7 @@ def build(key, target_kg=None):
     # plan columns: between plan-vertex X breakpoints the Z-extent is constant; each column takes the side profile
     # whose width matches its depth (a 400 thickened part and the 200 wall have different side sections)
     xs = sorted({0.0, round(PP.bounds[2], 1)} | {round(c[0], 1) for c in PP.exterior.coords})
-    groups = []
+    groups, ZLO = [], {}
     for a, b in zip(xs[:-1], xs[1:]):
         if b - a < 0.5:
             continue
@@ -242,6 +244,8 @@ def build(key, target_kg=None):
             sd = max(m, key=lambda q: q["v"]["poly"].area)
             from shapely.affinity import translate
             S = translate(sd["v"]["poly"], zlo, sd["yo"])
+        if m:
+            ZLO[id(sd["v"])] = zlo
         if groups and groups[-1]["S"] is S and groups[-1]["b"] == a:
             groups[-1]["b"] = b
         else:
@@ -276,11 +280,16 @@ def build(key, target_kg=None):
                     solids.append(dict(poly=[(round(x, 1), round(z, 1)) for x, z in list(q.exterior.coords)[:-1]], y0=a, y1=b))
     cb = corbels(ev, C["side"])
     for c in cb:
-        if c["z0"] is not None:
+        if c["z0"] is not None:  # side-view Z is relative to that view's own zero: shift by the plan column it was matched to
+            dz = ZLO.get(c.pop("view"), 0.0)
+            c["z0"] += dz
+            c["z1"] += dz
             vol += (c["x1"] - c["x0"]) * (c["y1"] - c["y0"]) * (c["z1"] - c["z0"])
             solids.append(dict(poly=[(c["x0"], c["z0"]), (c["x1"], c["z0"]), (c["x1"], c["z1"]), (c["x0"], c["z1"])], y0=c["y0"], y1=c["y1"]))
     tb = tubes(ev)
-    for t in tb:
+    for t in tb:  # tube Z: middle of the plan section at that X (no section shows it generally)
+        zi = intervals(PP, t["x"], 0)
+        t["z"] = (zi[0][0] + zi[-1][1]) / 2 if zi else T / 2
         vol -= math.pi / 4 * t["d"] ** 2 * (t["y1"] - t["y0"])
     res = dict(key=key, ok=True, W=round(E.bounds[2], 1), H=round(H, 1), T=round(T, 1),
                views=dict(elev=f'{ev["sheet"]}:{ev["name"]}', plan=f'{P["sheet"]}:{P["name"]}', side=sorted({g["side"] or "-" for g in groups})),
@@ -307,9 +316,9 @@ if __name__ == "__main__":
     T = targets()
     for key in sys.argv[1:]:
         r = build(key, T.get(key))
+        json.dump(r, open(os.path.join(OUT, f"{key}.concrete.json"), "w"))  # failures too, so no stale result survives
         if not r["ok"]:
             print(f"{key:14s} ❌ {r['why']}")
             continue
-        json.dump(r, open(os.path.join(OUT, f"{key}.concrete.json"), "w"))
         tgt = f"target {r['target']:.4f}  resid {r['resid']:+.4f} m³ ({100 * r['resid'] / r['target']:+.2f} %)" if "target" in r else "no target"
         print(f"{key:14s} {r['W']:6.0f}×{r['H']:5.0f}×{r['T']:3.0f}  corbels {len(r['corbels'])} tubes {len(r['tubes'])}  vol {r['vol']:.4f}  {tgt}   [{r['views']['plan']} | {r['views']['side']}]")
