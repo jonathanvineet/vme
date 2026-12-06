@@ -1,0 +1,232 @@
+{
+ "tables": [
+  {
+   "title": "Rebar schedule for PW-GF-26(A)",
+   "columns": [
+    "Schedule Mark",
+    "Bar Diameter",
+    "Shape",
+    "B",
+    "C",
+    "D",
+    "Bar Length",
+    "Total Bar Length",
+    "Quantity",
+    "Weight"
+   ],
+   "rows": [
+    {
+     "Schedule Mark": "A",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_00",
+     "B": "1570 mm",
+     "C": "0 mm",
+     "D": "0 mm",
+     "Bar Length": "1575 mm",
+     "Total Bar Length": "47250 mm",
+     "Quantity": "30",
+     "Weight": "18.67 kg"
+    },
+    {
+     "Schedule Mark": "A1",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_00",
+     "B": "1650 mm",
+     "C": "0 mm",
+     "D": "0 mm",
+     "Bar Length": "1650 mm",
+     "Total Bar Length": "49500 mm",
+     "Quantity": "30",
+     "Weight": "19.56 kg"
+    },
+    {
+     "Schedule Mark": "A2",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_00",
+     "B": "4995 mm",
+     "C": "0 mm",
+     "D": "0 mm",
+     "Bar Length": "5000 mm",
+     "Total Bar Length": "50000 mm",
+     "Quantity": "10",
+     "Weight": "19.75 kg"
+    },
+    {
+     "Schedule Mark": "A3",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_00",
+     "B": "5035 mm",
+     "C": "0 mm",
+     "D": "0 mm",
+     "Bar Length": "5050 mm",
+     "Total Bar Length": "45450 mm",
+     "Quantity": "9",
+     "Weight": "17.96 kg"
+    },
+    {
+     "Schedule Mark": "B",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_17",
+     "B": "400 mm",
+     "C": "120 mm",
+     "D": "400 mm",
+     "Bar Length": "900 mm",
+     "Total Bar Length": "16200 mm",
+     "Quantity": "18",
+     "Weight": "6.40 kg"
+    },
+    {
+     "Schedule Mark": "B1",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_17",
+     "B": "400 mm",
+     "C": "140 mm",
+     "D": "400 mm",
+     "Bar Length": "900 mm",
+     "Total Bar Length": "53100 mm",
+     "Quantity": "59",
+     "Weight": "20.98 kg"
+    },
+    {
+     "Schedule Mark": "B2",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_17",
+     "B": "440 mm",
+     "C": "90 mm",
+     "D": "440 mm",
+     "Bar Length": "950 mm",
+     "Total Bar Length": "49400 mm",
+     "Quantity": "52",
+     "Weight": "19.52 kg"
+    },
+    {
+     "Schedule Mark": "C",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_17A",
+     "B": "580 mm",
+     "C": "300 mm",
+     "D": "0 mm",
+     "Bar Length": "875 mm",
+     "Total Bar Length": "7875 mm",
+     "Quantity": "9",
+     "Weight": "3.11 kg"
+    },
+    {
+     "Schedule Mark": "C1",
+     "Bar Diameter": "8 mm",
+     "Shape": "M_17A",
+     "B": "365 mm",
+     "C": "580 mm",
+     "D": "0 mm",
+     "Bar Length": "950 mm",
+     "Total Bar Length": "1900 mm",
+     "Quantity": "2",
+     "Weight": "0.75 kg"
+    },
+    {
+     "Schedule Mark": "D",
+     "Bar Diameter": "16 mm",
+     "Shape": "M_00",
+     "B": "4995 mm",
+     "C": "0 mm",
+     "D": "0 mm",
+     "Bar Length": "5000 mm",
+     "Total Bar Length": "20000 mm",
+     "Quantity": "4",
+     "Weight": "31.61 kg"
+    },
+    {
+     "Schedule Mark": "E",
+     "Bar Diameter": "16 mm",
+     "Shape": "M_17",
+     "B": "800 mm",
+     "C": "1550 mm",
+     "D": "800 mm",
+     "Bar Length": "3075 mm",
+     "Total Bar Length": "12300 mm",
+     "Quantity": "4",
+     "Weight": "19.44 kg"
+    },
+    {
+     "Schedule Mark": "F",
+     "Bar Diameter": "20 mm",
+     "Shape": "M_00",
+     "B": "2020 mm",
+     "C": "0 mm",
+     "D": "0 mm",
+     "Bar Length": "2025 mm",
+     "Total Bar Length": "4050 mm",
+     "Quantity": "2",
+     "Weight": "10.00 kg"
+    },
+    {
+     "_total": {
+      "Total Bar Length": "357025 mm",
+      "Quantity": "229",
+      "Weight": "187.74 kg"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Rebar schedule for PW-GF-26(B)",
+   "columns": [
+    "Schedule Mark",
+    "Bar Diameter",
+    "Shape",
+    "A",
+    "B",
+    "C",
+    "Bar Length",
+    "Total Bar Length",
+    "Quantity",
+    "Weight"
+   ],
+   "rows": [
+    {
+     "Schedule Mark": "G",
+     "Bar Diameter": "20 mm",
+     "Shape": "26",
+     "A": "1145 mm",
+     "B": "290 mm",
+     "C": "4650 mm",
+     "Bar Length": "6100 mm",
+     "Total Bar Length": "12200 mm",
+     "Quantity": "2",
+     "Weight": "30.13 kg"
+    },
+    {
+     "_total": {
+      "Total Bar Length": "12200 mm",
+      "Quantity": "2",
+      "Weight": "30.13 kg"
+     }
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "rows": [
+   {
+    "dia": 8.0,
+    "length": 320675.0,
+    "weight": 126.69
+   },
+   {
+    "dia": 16.0,
+    "length": 32300.0,
+    "weight": 51.05
+   },
+   {
+    "dia": 20.0,
+    "length": 16250.0,
+    "weight": 40.13
+   }
+  ],
+  "total": {
+   "length": 369225.0,
+   "weight": 217.87
+  }
+ },
+ "source": "01_PW-GF-26(S)"
+}
