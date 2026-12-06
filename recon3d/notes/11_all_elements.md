@@ -17,8 +17,8 @@
 * The rebuild of PW-GF-01/02 into `out/model` gave bars3d identical to step 8, the same tally (421/421, 375/375 ✅), and the same clash markers (80 / 71).
 
 ## Inventory (38 element keys from 111 DWGs)
-* **Rebar built and BBS-tallied:** MF PW-GF-01, 02.
-* **R sheet + parsed BBS, rebar not built:** MF 05, 06, 07, 08, 09, 11, 18, 25, 26, 27, 30, PC-GF-01.
+* **Rebar built and BBS-tallied:** MF PW-GF-01, 02, 07 (`12_PW-GF-07.md`).
+* **R sheet + parsed BBS, rebar not built:** MF 05, 06, 08, 09, 11, 18, 25, 26, 27, 30, PC-GF-01.
 * **Mould sheets only (concrete is all there is):** MF 03, 04, 10, 12–17, 19–24, 28, 29, 31; Apollo PW-GF-29.
 * **BBS not parsed (other format):** Apollo PW-GF-02, 09, 45, SS-GF-01; PW-01.
 

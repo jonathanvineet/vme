@@ -76,7 +76,7 @@ def rebar_element(E):
         for r in json.load(open(f)):
             if r["overlap"] > 3 and r["ma"] != r["mb"]:
                 clashes.append(dict(t=f"{r['ma']} x {r['mb']} ({r['overlap']} mm)", p=r["at"]))
-    return dict(key=key, title=E.TITLE, kind="rebar", rows=rows, nbbs=nbbs, concrete=V["concrete"] + " (hand, verified)",
+    return dict(key=key, title=E.TITLE, kind="rebar", rows=rows, nbbs=nbbs, concrete=V["concrete"],
                 status=("rebar ✅ BBS tally" if ok else "rebar ❌ BBS tally") + (f" · ⚠️ {len(geo.split())} marks" if geo != "none" else ""),
                 findings=geo,
                 bars=[dict(m=b["mark"], d=b["dia"], L=b["L"], p=simplify(b["pts"])) for b in bars],

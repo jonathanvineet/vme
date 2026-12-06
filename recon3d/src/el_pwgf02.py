@@ -170,7 +170,7 @@ for ya in (920, 3495, 5325, 7900):  # N2 RR-SA-2.5-150: plate 30 (X) x 10 (Y), 1
 
 # ---------------------------------------------------------------- viewer (step 9); z in the drawing frame (flipped in the page)
 VIEWER = dict(
-    concrete="1.11 m³ · 2783.54 kg",
+    concrete="1.11 m³ · 2783.54 kg (hand, verified)",
     solids=[dict(poly=list(PLAN.exterior.coords)[:-1], y0=0, y1=TOP),
             dict(poly=[(0, -150), (460, -150), (460, 0), (0, 0)], y0=CY0, y1=CY1)],  # corbel
     lines=[[[0, y, 200], [680, y, 200]] for y in (5045, 5085)],  # groove on the MF face

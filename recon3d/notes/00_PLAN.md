@@ -23,7 +23,7 @@ tallies with the company's bar bending schedule (BBS)**.
 | 7 | **Inserts and projecting bars from M2**: anchors, dowel tubes, U/projecting/dowel bars (N-refs) | counts == Insert/U-bar/Projecting/Dowel schedules; N-bars map onto BBS marks | ✅ 14 anchors + 5 tubes located; N11=B1, N12=C, N15=I+L, N17=J (`07_inserts.md`) |
 | 8 | **Assemble 3D**: every bar as a 3D polyline (centreline + diameter) | Σ length and Σ weight per mark == BBS; all bars inside the concrete with the right cover | ✅ 15/15 marks, 421 bars, 735 300 mm / 566.19 kg; ⚠️ F/B1 clash with dowel tubes (`08_assembly.md`) |
 | 9 | **Viewer / export** | visual check against the PDFs | ✅ `out/PW-GF-01/viewer.html`; mirror (handedness) bug found and fixed (`09_viewer.md`) |
-| 10 | Roll out to the other elements (and Apollo) | same checks per element | ⏳ all elements: see `11_all_elements.md` (concrete auto ✅ for most; rebar + combined viewer not started). PW-GF-02: steps 1–9 ✅ (concrete +3.0 kg / 0.11 %; 375/375 bars tally; ⚠️ rebate, tube and anchor clashes) (`10_PW-GF-02.md`); 03/04 lack a real R sheet ⚠️ |
+| 10 | Roll out to the other elements (and Apollo) | same checks per element | ⏳ all elements: see `11_all_elements.md` (concrete auto ✅ for 26/38; ONE combined viewer `out/viewer.html` ✅; rebar: PW-GF-07 ✅ 254/254 bars tally, ⚠️ D1 drawn once vs BBS 2, rebate and tube clashes (`12_PW-GF-07.md`); next 05, 06, 08, 09, 11, 18, 25, 26, 27, 30, PC-GF-01). PW-GF-02: steps 1–9 ✅ (concrete +3.0 kg / 0.11 %; 375/375 bars tally; ⚠️ rebate, tube and anchor clashes) (`10_PW-GF-02.md`); 03/04 lack a real R sheet ⚠️ |
 
 ## Layout
 ```
